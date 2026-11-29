@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Centre_loisirs (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Centre_loisirs (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
