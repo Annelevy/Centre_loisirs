@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ProjetSession.PageAdherents"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ProjetSession"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel Padding="15">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock x:Name="txtTitre" Text="Liste des adhérents" FontSize="25" FontWeight="Bold"/>
+            <!-- Contrôles admin -->
+            <Button x:Name="btnAjouterAdherent" Content="Ajouter" Click="btnAjouterAdherent_Click" VerticalAlignment="Center" Visibility="Collapsed"/>
+            <Button x:Name="btnExporterAdherents" Content="Exporter CSV" Click="btnExporterAdherents_Click" VerticalAlignment="Center" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <GridView x:Name="gvAdherents" Margin="0,20,0,0">
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="local:Adherent">
+                    <Grid Background="White" ColumnSpacing="5" RowSpacing="5" Padding="10" Margin="10" BorderBrush="#E0E0E0" BorderThickness="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="txtPrenom" Text="{x:Bind Prenom}" FontSize="18" FontWeight="Bold" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="txtNom" Text="{x:Bind Nom}" FontSize="18" FontWeight="Bold"/>
+                            </StackPanel>
+                            <TextBlock x:Name="txtNumero" Text="{x:Bind NumeroIdentification}" Foreground="Gray" Margin="0,5,0,0"/>
+                            <TextBlock x:Name="txtAge" Text="{x:Bind Age}" Foreground="Gray"/>
+                        </StackPanel>
+
+                        <!-- Boutons admin -->
+                        <StackPanel Grid.Column="1" Orientation="Vertical" Spacing="5" VerticalAlignment="Center">
+                            <Button x:Name="btnDetails" Content="Détails" Click="btnDetails_Click" Tag="{x:Bind}" Visibility="Collapsed"/>
+                            <Button x:Name="btnModifier" Content="Modifier" Click="btnModifier_Click" Tag="{x:Bind}" Visibility="Collapsed"/>
+                            <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Tag="{x:Bind}" BorderThickness="0" Visibility="Collapsed">
+                                <SymbolIcon Symbol="Delete" Foreground="Red"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
+    </StackPanel>
+</Page>

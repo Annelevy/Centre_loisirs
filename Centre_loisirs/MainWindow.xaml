@@ -14,6 +14,41 @@
     </Window.SystemBackdrop>
 
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
+        <!-- MenuBar -->
+        <MenuBar x:Name="menuBarPrincipal" Grid.Row="0">
+            <MenuBarItem Title="Accueil">
+                <MenuFlyoutItem x:Name="mfiActivites" Text="Activités" Click="mfiActivites_Click"/>
+            </MenuBarItem>
+            <MenuBarItem Title="Adhérent" x:Name="mbiAdherent" Visibility="Collapsed">
+                <MenuFlyoutItem x:Name="mfiConnexionAdherent" Text="Se connecter" Click="mfiConnexionAdherent_Click"/>
+                <MenuFlyoutItem x:Name="mfiDeconnexionAdherent" Text="Se déconnecter" Click="mfiDeconnexionAdherent_Click" Visibility="Collapsed"/>
+            </MenuBarItem>
+            <MenuBarItem Title="Administrateur" x:Name="mbiAdmin" Visibility="Collapsed">
+                <MenuFlyoutItem x:Name="mfiConnexionAdmin" Text="Se connecter" Click="mfiConnexionAdmin_Click"/>
+                <MenuFlyoutItem x:Name="mfiDeconnexionAdmin" Text="Se déconnecter" Click="mfiDeconnexionAdmin_Click" Visibility="Collapsed"/>
+                <MenuFlyoutSeparator/>
+                <MenuFlyoutItem x:Name="mfiAdherents" Text="Adhérents" Click="mfiAdherents_Click" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiActivitesAdmin" Text="Activités" Click="mfiActivitesAdmin_Click" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiCategories" Text="Catégories" Click="mfiCategories_Click" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiSeances" Text="Séances" Click="mfiSeances_Click" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiStatistiques" Text="Statistiques" Click="mfiStatistiques_Click" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiAjoutAdmin" Text="Ajouter un administrateur" Click="mfiAjoutAdmin_Click" Visibility="Collapsed"/>
+            </MenuBarItem>
+        </MenuBar>
+
+        <!-- Barre d'info utilisateur -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Background="LightGray" Padding="10,5" Spacing="10">
+            <TextBlock x:Name="txtUtilisateurConnecte" Text="Aucun utilisateur connecté" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <Button x:Name="btnDeconnexion" Content="Déconnexion" Click="btnDeconnexion_Click" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <!-- Zone de navigation -->
+        <Frame x:Name="mainFrame" Grid.Row="2"/>
     </Grid>
 </Window>
