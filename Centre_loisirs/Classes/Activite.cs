@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Centre_loisirs.Classes
+namespace Centre_loisirs
 {
     internal class Activite
     {

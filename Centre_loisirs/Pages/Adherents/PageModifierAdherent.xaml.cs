@@ -16,16 +16,21 @@ using Windows.Foundation.Collections;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-namespace ProjetSession
+namespace Centre_loisirs
 {
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
     /// </summary>
-    public sealed partial class PageDetailsActivite : Page
+    public sealed partial class PageModifierAdherent : Page
     {
-        public PageDetailsActivite()
+        public PageModifierAdherent()
         {
             InitializeComponent();
+        }
+
+        private void btnModifierAdherent_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

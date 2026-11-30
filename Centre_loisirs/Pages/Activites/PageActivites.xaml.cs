@@ -16,7 +16,7 @@ using Windows.Foundation.Collections;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-namespace Centre_loisirs.Pages.Activites
+namespace Centre_loisirs
 {
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
@@ -26,6 +26,31 @@ namespace Centre_loisirs.Pages.Activites
         public PageActivites()
         {
             InitializeComponent();
+        }
+
+        private void btnDetails_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnModifier_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnSupprimer_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnExporterActivites_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnAjouterActivite_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

@@ -14,7 +14,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Pages\Activites\PageActivites.xaml" />
     <None Remove="Pages\Personnes\PageAdherents.xaml" />
   </ItemGroup>
 
@@ -46,10 +45,9 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Pages\" />
-    <Page Update="Pages\Activites\PageActivites.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
+    <Folder Include="Pages\Activites\" />
+    <Folder Include="Pages\Adherents\" />
+    <Folder Include="Pages\Seances\" />
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\Personnes\PageAdherents.xaml">
