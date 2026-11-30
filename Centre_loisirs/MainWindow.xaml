@@ -20,58 +20,58 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- MenuBar -->
         <MenuBar x:Name="menuBarPrincipal" Grid.Row="0">
 
             <!-- Accueil / Activités (public) -->
-            <MenuBarItem Title="Activités">
-                <MenuFlyoutItem Text="Liste des activités" Tag="activites" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Ajouter une activité" Tag="ajoutActivite" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Modifier une activité" Tag="modifierActivite" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Détails d'une activité" Tag="detailsActivite" Click="gestion_clic_item_menu"/>
+            <MenuBarItem x:Name="mbiActivites" Title="Activités">
+                <MenuFlyoutItem x:Name="mfiListeActivites" Text="Liste des activités" Tag="activites" Click="gestion_clic_item_menu"/>
+                <MenuFlyoutItem x:Name="mfiAjoutActivite" Text="Ajouter une activité" Tag="ajoutActivite" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiModifierActivite" Text="Modifier une activité" Tag="modifierActivite" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiDetailsActivite" Text="Détails d'une activité" Tag="detailsActivite" Click="gestion_clic_item_menu"/>
             </MenuBarItem>
 
             <!-- Adhérents -->
-            <MenuBarItem Title="Adhérents">
-                <MenuFlyoutItem Text="Liste des adhérents" Tag="adherents" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Ajouter un adhérent" Tag="ajoutAdherent" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Modifier un adhérent" Tag="modifierAdherent" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Détails d'un adhérent" Tag="detailsAdherent" Click="gestion_clic_item_menu"/>
+            <MenuBarItem x:Name="mbiAdherents" Title="Adhérents" Visibility="Collapsed">
+                <MenuFlyoutItem x:Name="mfiListeAdherents" Text="Liste des adhérents" Tag="adherents" Click="gestion_clic_item_menu"/>
+                <MenuFlyoutItem x:Name="mfiAjoutAdherent" Text="Ajouter un adhérent" Tag="ajoutAdherent" Click="gestion_clic_item_menu"/>
+                <MenuFlyoutItem x:Name="mfiModifierAdherent" Text="Modifier un adhérent" Tag="modifierAdherent" Click="gestion_clic_item_menu"/>
+                <MenuFlyoutItem x:Name="mfiDetailsAdherent" Text="Détails d'un adhérent" Tag="detailsAdherent" Click="gestion_clic_item_menu"/>
             </MenuBarItem>
 
             <!-- Séances -->
-            <MenuBarItem Title="Séances">
-                <MenuFlyoutItem Text="Ajouter une séance" Tag="ajoutSeance" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Modifier une séance" Tag="modifierSeance" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem Text="Détails d'une séance" Tag="detailsSeance" Click="gestion_clic_item_menu"/>
+            <MenuBarItem x:Name="mbiSeances" Title="Séances">
+                <MenuFlyoutItem x:Name="mfiAjoutSeance" Text="Ajouter une séance" Tag="ajoutSeance" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiModifierSeance" Text="Modifier une séance" Tag="modifierSeance" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
+                <MenuFlyoutItem x:Name="mfiDetailsSeance" Text="Détails d'une séance" Tag="detailsSeance" Click="gestion_clic_item_menu"/>
             </MenuBarItem>
 
             <!-- Catégories -->
-            <MenuBarItem Title="Catégories">
-                <MenuFlyoutItem Text="Gestion des catégories" Tag="categories" Click="gestion_clic_item_menu"/>
+            <MenuBarItem x:Name="mbiCategories" Title="Catégories" Visibility="Collapsed">
+                <MenuFlyoutItem x:Name="mfiGestionCategories" Text="Gestion des catégories" Tag="categories" Click="gestion_clic_item_menu"/>
             </MenuBarItem>
 
             <!-- Administrateurs -->
-            <MenuBarItem Title="Administrateurs">
-                <MenuFlyoutItem Text="Ajouter un administrateur" Tag="ajoutAdmin" Click="gestion_clic_item_menu"/>
+            <MenuBarItem x:Name="mbiAdministrateurs" Title="Administrateurs" Visibility="Collapsed">
+                <MenuFlyoutItem x:Name="mfiAjoutAdmin" Text="Ajouter un administrateur" Tag="ajoutAdmin" Click="gestion_clic_item_menu"/>
             </MenuBarItem>
 
             <!-- Statistiques -->
-            <MenuBarItem Title="Statistiques">
-                <MenuFlyoutItem Text="Voir les statistiques" Tag="statistiques" Click="gestion_clic_item_menu"/>
+            <MenuBarItem x:Name="mbiStatistiques" Title="Statistiques">
+                <MenuFlyoutItem x:Name="mfiStatistiques" Text="Voir les statistiques" Tag="statistiques" Click="gestion_clic_item_menu"/>
             </MenuBarItem>
 
-            <!-- Partie publique / tests -->
-            <MenuBarItem Title="Public">
-                <MenuFlyoutItem Text="Choisir une séance (adhérent)" Tag="choixSeance" Click="gestion_clic_item_menu"/>
+            <!-- Partie publique -->
+            <MenuBarItem x:Name="mbiPublic" Title="Public" Visibility="Collapsed">
+                <MenuFlyoutItem x:Name="mfiChoixSeance" Text="Choisir une séance (adhérent)" Tag="choixSeance" Click="gestion_clic_item_menu"/>
             </MenuBarItem>
 
         </MenuBar>
 
         <!-- Barre d'info utilisateur -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Background="LightGray" Padding="10,5" Spacing="10">
+        <StackPanel x:Name="barreInfoUtilisateur" Grid.Row="1" Orientation="Horizontal" Background="LightGray" Padding="10,5" Spacing="10">
             <TextBlock x:Name="txtUtilisateurConnecte" Text="Aucun utilisateur connecté" VerticalAlignment="Center" FontWeight="SemiBold"/>
-            <Button x:Name="btnDeconnexion" Content="Déconnexion" Visibility="Collapsed"/>
+            <Button x:Name="btnConnexion" Content="Connexion" Click="btnConnexion_Click" Visibility="Visible" Background="Green"/>
+            <Button x:Name="btnDeconnexion" Content="Déconnexion" Click="btnDeconnexion_Click" Visibility="Collapsed" Background="Red"/>
         </StackPanel>
 
         <!-- Zone de navigation -->
