@@ -8,30 +8,31 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel Padding="15" Spacing="15">
-        <TextBlock x:Name="txtTitre" Text="Détails de l'activité" FontSize="25" FontWeight="Bold"/>
+    <ScrollViewer>
+        <StackPanel Padding="15" Spacing="15">
+            <TextBlock x:Name="txtTitre" Text="Détails de l'activité" FontSize="25" FontWeight="Bold"/>
 
-        <StackPanel Spacing="5">
-            <Image x:Name="imgActivite" Height="200" Stretch="UniformToFill"/>
-            <TextBlock x:Name="txtNom" FontSize="20" FontWeight="Bold"/>
-            <TextBlock x:Name="txtCategorie"/>
-            <TextBlock x:Name="txtCoutOrganisation"/>
-            <TextBlock x:Name="txtPrixVente"/>
-            <TextBlock x:Name="txtNoteMoyenne"/>
+            <StackPanel Spacing="5">
+                <Image x:Name="imgActivite" Height="200" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="txtNom" FontSize="20" FontWeight="Bold"/>
+                <TextBlock x:Name="txtCategorie"/>
+                <TextBlock x:Name="txtCoutOrganisation"/>
+                <TextBlock x:Name="txtPrixVente"/>
+            </StackPanel>
+
+            <TextBlock Text="Séances" FontSize="18" FontWeight="SemiBold" Margin="0,5,0,5"/>
+            <GridView x:Name="gvSeances">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Seance">
+                        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5" Width="200">
+                            <StackPanel>
+                                <TextBlock x:Name="txtDate" Text="{x:Bind DateHeureFormatee}" FontWeight="Bold"/>
+                                <TextBlock x:Name="txtPlaces" Text="{x:Bind PlacesDisponiblesAffiche}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
         </StackPanel>
-
-        <TextBlock Text="Séances" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,10"/>
-        <GridView x:Name="gvSeances">
-            <GridView.ItemTemplate>
-                <DataTemplate x:DataType="local:Seance">
-                    <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5" Width="200">
-                        <StackPanel>
-                            <TextBlock x:Name="txtDate" Text="{x:Bind DateHeure}" FontWeight="Bold"/>
-                            <TextBlock x:Name="txtPlaces" Text="{x:Bind PlacesDisponibles}"/>
-                        </StackPanel>
-                    </Border>
-                </DataTemplate>
-            </GridView.ItemTemplate>
-        </GridView>
-    </StackPanel>
+    </ScrollViewer>
 </Page>

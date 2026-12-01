@@ -1,6 +1,8 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,11 +12,14 @@ namespace Centre_loisirs.Singletons
     internal class SingletonAdherent
     {
         string connectionString;
+        ObservableCollection<Adherent> listeAdherents;
+
         static SingletonAdherent instance = null;
 
         private SingletonAdherent()
         {
             connectionString = ConnexionBD.ConnectionString;
+            listeAdherents = new ObservableCollection<Adherent>();
         }
 
         public static SingletonAdherent getInstance()
@@ -25,18 +30,100 @@ namespace Centre_loisirs.Singletons
             return instance;
         }
 
-        public async Task<bool> verifierAdherent(string numeroIdentification)
+        public ObservableCollection<Adherent> ListeAdherents => listeAdherents;
+
+        public async Task<string> verifierAdherent(string numeroIdentification)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "SELECT COUNT(*) FROM adherents WHERE numero_identification = @numeroIdentification";
+            commande.CommandText = "SELECT prenom, nom FROM adherents WHERE numero_identification = @numeroIdentification";
             commande.Parameters.AddWithValue("@numeroIdentification", numeroIdentification);
 
             await con.OpenAsync();
-            var r = await commande.ExecuteScalarAsync();
+            using var r = await commande.ExecuteReaderAsync();
 
-            return Convert.ToInt32(r) > 0;
+            if (await r.ReadAsync())
+            {
+                string prenom = r.GetString("prenom");
+                string nom = r.GetString("nom");
+                return $"{prenom} {nom}";
+            }
+
+            return null;
+        }
+
+        public async Task chargerAdherents() //charge la liste avec tous les adherents
+        {
+            List<Adherent> tempListe = new List<Adherent>(); //Liste temporaire pour recueillir les données
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "Select * from adherents";
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                string numeroIdentification = r.GetString("numero_identification");
+                string nom = r.GetString("nom");
+                string prenom = r.GetString("prenom");
+                string adresse = r.GetString("adresse");
+                DateTime dateNaissance = r.GetDateTime("date_naissance");
+                int age = r.GetInt32("age");
+
+                Adherent adherent = new Adherent
+                {
+                    NumeroIdentification = numeroIdentification,
+                    Nom = nom,
+                    Prenom = prenom,
+                    Adresse = adresse,
+                    DateNaissance = dateNaissance,
+                    Age = age
+                };
+
+                tempListe.Add(adherent);
+            }
+
+            listeAdherents.Clear(); //permet de vider la liste avant de la recharger
+
+            foreach (Adherent adherent in tempListe)
+            {
+                listeAdherents.Add(adherent);
+            }
+        }
+
+        public async Task<List<Activite>> getActivitesParAdherent(string numeroIdentification)
+        {
+            List<Activite> liste = new List<Activite>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                select distinct a.id_activite, a.nom, a.image_url, c.nom as nom_categorie
+                From participations p
+                inner join seances s on p.id_seance = s.id_seance
+                inner join activites a on s.id_activite = a.id_activite
+                inner join categories c on a.id_categorie = c.id_categorie
+                where p.numero_identification = @numero";
+            commande.Parameters.AddWithValue("@numero", numeroIdentification);
+
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                liste.Add(new Activite
+                {
+                    IdActivite = r.GetInt32("id_activite"),
+                    Nom = r.GetString("nom"),
+                    ImageUrl = r.GetString("image_url"),
+                    Categorie = r.GetString("nom_categorie")
+                });
+            }
+
+            return liste;
         }
     }
 }

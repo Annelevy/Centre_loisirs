@@ -42,6 +42,7 @@ namespace Centre_loisirs
 
             switch (item.Tag)
             {
+                //activites
                 case "activites":
                     mainFrame.Navigate(typeof(PageActivites));
                     break;
@@ -51,10 +52,8 @@ namespace Centre_loisirs
                 case "modifierActivite":
                     mainFrame.Navigate(typeof(PageModifierActivite));
                     break;
-                case "detailsActivite":
-                    mainFrame.Navigate(typeof(PageDetailsActivite));
-                    break;
 
+                //adherents
                 case "adherents":
                     mainFrame.Navigate(typeof(PageAdherents));
                     break;
@@ -64,34 +63,29 @@ namespace Centre_loisirs
                 case "modifierAdherent":
                     mainFrame.Navigate(typeof(PageModifierAdherent));
                     break;
-                case "detailsAdherent":
-                    mainFrame.Navigate(typeof(PageDetailsAdherent));
-                    break;
 
+                //seances
                 case "ajoutSeance":
                     mainFrame.Navigate(typeof(PageAjoutSeance));
                     break;
+                case "choixSeance":
+                    mainFrame.Navigate(typeof(PageChoixSeance));
+                    break;
                 case "modifierSeance":
                     mainFrame.Navigate(typeof(PageModifierSeance));
-                    break;
-                case "detailsSeance":
-                    mainFrame.Navigate(typeof(PageDetailsSeance));
                     break;
 
                 case "categories":
                     mainFrame.Navigate(typeof(PageCategories));
                     break;
 
+                //admin
                 case "ajoutAdmin":
                     mainFrame.Navigate(typeof(PageAjoutAdministrateur));
                     break;
 
                 case "statistiques":
                     mainFrame.Navigate(typeof(PageStatistiques));
-                    break;
-
-                case "choixSeance":
-                    mainFrame.Navigate(typeof(PageChoixSeance));
                     break;
             }
         }
@@ -134,11 +128,11 @@ namespace Centre_loisirs
             {
                 txtUtilisateurConnecte.Text = "Aucun utilisateur connecté";
                 cacherMenusAdmin();
+                SessionUtilisateur.deconnecter();
+                mfiChoixSeance.Visibility = Visibility.Collapsed;
                 btnConnexion.Visibility = Visibility.Visible;
                 btnDeconnexion.Visibility = Visibility.Collapsed;
                 barreInfoUtilisateur.Background = new SolidColorBrush(Colors.LightGray);
-
-                menuBarPrincipal.Visibility = Visibility.Collapsed;
 
                 mainFrame.Navigate(typeof(PageActivites));
             }
@@ -190,16 +184,19 @@ namespace Centre_loisirs
 
                 try
                 {
-                    if(await SingletonAdherent.getInstance().verifierAdherent(tbxNumero.Text))
+                    string nomComplet = await SingletonAdherent.getInstance().verifierAdherent(tbxNumero.Text);
+
+                    if (nomComplet != null)
                     {
                         //autoriser la fermeture
                         args.Cancel = false;
                         dialog.Hide();
 
-                        txtUtilisateurConnecte.Text = "Adhérent +nom connecté";
+                        txtUtilisateurConnecte.Text = $"Bienvenue, {nomComplet}";
                         btnConnexion.Visibility = Visibility.Collapsed;
                         btnDeconnexion.Visibility = Visibility.Visible;
                         barreInfoUtilisateur.Background = new SolidColorBrush(Colors.Green);
+                        SessionUtilisateur.connecterAdherent(tbxNumero.Text, nomComplet);
                         afficherMenusAdherent();
                     }
                     else
@@ -275,16 +272,19 @@ namespace Centre_loisirs
 
                 try
                 {
-                    if (await SingletonAdministrateur.getInstance().verifierAdmin(tbxNom.Text, pbxMdp.Password))
+                    string nomAdmin = await SingletonAdministrateur.getInstance().verifierAdmin(tbxNom.Text, pbxMdp.Password);
+
+                    if (nomAdmin != null)
                     {
                         //autoriser la fermeture
                         args.Cancel = false;
                         dialog.Hide();
 
-                        txtUtilisateurConnecte.Text = "Administrateur connecté";
+                        txtUtilisateurConnecte.Text = $"Bienvenue, {nomAdmin}";
                         btnConnexion.Visibility = Visibility.Collapsed;
                         btnDeconnexion.Visibility = Visibility.Visible;
                         barreInfoUtilisateur.Background = new SolidColorBrush(Colors.Green);
+                        SessionUtilisateur.connecterAdmin(nomAdmin);
                         afficherMenusAdmin();
                     }
                     else
@@ -353,28 +353,32 @@ namespace Centre_loisirs
 
         private void afficherMenusAdmin()
         {
-            mbiAdherents.Visibility = Visibility.Visible;
+            mfiAjoutActivite.Visibility = Visibility.Visible;
+            mfiModifierActivite.Visibility = Visibility.Visible;
+            mfiAjoutAdherent.Visibility = Visibility.Visible;
+            mfiModifierAdherent.Visibility = Visibility.Visible;
+            mfiAjoutSeance.Visibility = Visibility.Visible;
+            mfiModifierSeance.Visibility = Visibility.Visible;
             mbiSeances.Visibility = Visibility.Visible;
             mbiCategories.Visibility = Visibility.Visible;
             mbiAdministrateurs.Visibility = Visibility.Visible;
-            mbiStatistiques.Visibility = Visibility.Visible;
         }
 
         private void afficherMenusAdherent()
         {
+            mbiSeances.Visibility = Visibility.Visible;
             mfiChoixSeance.Visibility = Visibility.Visible;
         }
 
         private void cacherMenusAdmin()
         {
-            mbiCategories.Visibility = Visibility.Collapsed;
             mfiAjoutActivite.Visibility = Visibility.Collapsed;
             mfiModifierActivite.Visibility = Visibility.Collapsed;
             mfiAjoutAdherent.Visibility = Visibility.Collapsed;
             mfiModifierAdherent.Visibility = Visibility.Collapsed;
             mfiAjoutSeance.Visibility = Visibility.Collapsed;
             mfiModifierSeance.Visibility = Visibility.Collapsed;
-            mfiChoixSeance.Visibility = Visibility.Collapsed;
+            mbiSeances.Visibility = Visibility.Collapsed;
             mbiCategories.Visibility = Visibility.Collapsed;
             mbiAdministrateurs.Visibility = Visibility.Collapsed;
         }

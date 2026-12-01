@@ -16,5 +16,7 @@ namespace Centre_loisirs
         public int Age { get; set; }
 
         public string NomComplet => $"{Prenom} {Nom}";
+        public string DateNaissanceFormatee => DateNaissance.ToString("dd/MM/yyyy");
+        public string AgeAffiche => $"{Age} ans";
     }
 }

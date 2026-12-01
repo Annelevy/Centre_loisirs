@@ -1,3 +1,4 @@
+using Centre_loisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -5,11 +6,13 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -26,6 +29,28 @@ namespace Centre_loisirs
         public PageActivites()
         {
             InitializeComponent();
+            gvActivites.ItemsSource = SingletonActivite.getInstance().ListeActivites;
+            charger();
+        }
+
+        private async Task charger()
+        {
+            prRing.Visibility = Visibility.Visible;
+            prRing.IsActive = true;
+
+            try
+            {
+                await SingletonActivite.getInstance().chargerActivites();
+            }
+            catch (MySqlException ex)
+            {
+                //message d'erreur eventuel
+            }
+            finally
+            {
+                prRing.Visibility = Visibility.Collapsed;
+                prRing.IsActive = false;
+            }
         }
 
         private void btnDetails_Click(object sender, RoutedEventArgs e)
@@ -51,6 +76,18 @@ namespace Centre_loisirs
         private void btnAjouterActivite_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void gvActivites_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            if (SessionUtilisateur.EstAdmin)
+            {
+                var activite = e.ClickedItem as Activite;
+                if (activite != null)
+                {
+                    Frame.Navigate(typeof(PageDetailsActivite), activite);
+                }
+            }
         }
     }
 }

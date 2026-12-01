@@ -8,42 +8,44 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel Padding="15">
-        <StackPanel Orientation="Horizontal" Spacing="10">
-            <TextBlock x:Name="txtTitre" Text="Activités proposées" FontSize="25" FontWeight="Bold"/>
-            <!-- Contrôles admin (à rendre Visible seulement si admin) -->
-            <Button x:Name="btnAjouterActivite" Content="Ajouter" Click="btnAjouterActivite_Click" VerticalAlignment="Center" Visibility="Collapsed"/>
-            <Button x:Name="btnExporterActivites" Content="Exporter CSV" Click="btnExporterActivites_Click" VerticalAlignment="Center" Visibility="Collapsed"/>
+    <ScrollViewer>
+        <StackPanel Padding="15">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock x:Name="txtTitre" Text="Activités proposées" FontSize="25" FontWeight="Bold"/>
+                <ProgressRing x:Name="prRing" Width="40" Height="40" IsActive="False" Visibility="Collapsed" Margin="0,10,0,0"/>
+                <!-- Contrôles admin -->
+                <Button x:Name="btnAjouterActivite" Content="Ajouter" Click="btnAjouterActivite_Click" VerticalAlignment="Center" Visibility="Collapsed"/>
+                <Button x:Name="btnExporterActivites" Content="Exporter CSV" Click="btnExporterActivites_Click" VerticalAlignment="Center" Visibility="Collapsed"/>
+            </StackPanel>
+
+            <GridView x:Name="gvActivites" Margin="0,20,0,0" IsItemClickEnabled="True" ItemClick="gvActivites_ItemClick">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Activite">
+                        <Grid Background="White" Padding="10" Margin="10" Width="280" BorderBrush="#E0E0E0" BorderThickness="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Image x:Name="imgActivite" Source="{x:Bind ImageUrl}" Height="150" Stretch="UniformToFill" Grid.Row="0"/>
+                            <TextBlock x:Name="txtNom" Text="{x:Bind Nom}" FontSize="18" FontWeight="Bold" Margin="0,10,0,5" Grid.Row="1"/>
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+                                <TextBlock x:Name="txtCategorie" Text="{x:Bind Categorie}" Foreground="Orange" FontWeight="SemiBold"/>
+                            </StackPanel>
+
+                            <!-- Boutons admin dans l'item -->
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5" Margin="0,5,0,0">
+                                <Button x:Name="btnDetails" Content="Détails" Click="btnDetails_Click" Visibility="Collapsed"/>
+                                <Button x:Name="btnModifier" Content="Modifier" Click="btnModifier_Click" Visibility="Collapsed"/>
+                                <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" BorderThickness="0" Visibility="Collapsed">
+                                    <SymbolIcon Symbol="Delete" Foreground="Red"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
         </StackPanel>
-
-        <GridView x:Name="gvActivites" Margin="0,20,0,0" IsItemClickEnabled="True">
-            <GridView.ItemTemplate>
-                <DataTemplate x:DataType="local:Activite">
-                    <Grid Background="White" Padding="10" Margin="10" Width="280" BorderBrush="#E0E0E0" BorderThickness="1">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <Image x:Name="imgActivite" Source="{x:Bind ImageUrl}" Height="150" Stretch="UniformToFill" Grid.Row="0"/>
-                        <TextBlock x:Name="txtNom" Text="{x:Bind Nom}" FontSize="18" FontWeight="Bold" Margin="0,10,0,5" Grid.Row="1"/>
-                        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
-                            <TextBlock x:Name="txtCategorie" Text="{x:Bind Categorie}" Foreground="Gray"/>
-                            <TextBlock x:Name="txtNoteMoyenne" Text="{x:Bind NoteMoyenne}" Foreground="Orange" FontWeight="SemiBold"/>
-                        </StackPanel>
-
-                        <!-- Boutons admin dans l'item (à gérer en C# ou via Visibility) -->
-                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5" Margin="0,5,0,0">
-                            <Button x:Name="btnDetails" Content="Détails" Click="btnDetails_Click" Tag="{x:Bind}" Visibility="Collapsed"/>
-                            <Button x:Name="btnModifier" Content="Modifier" Click="btnModifier_Click" Tag="{x:Bind}" Visibility="Collapsed"/>
-                            <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Tag="{x:Bind}" BorderThickness="0" Visibility="Collapsed">
-                                <SymbolIcon Symbol="Delete" Foreground="Red"/>
-                            </Button>
-                        </StackPanel>
-                    </Grid>
-                </DataTemplate>
-            </GridView.ItemTemplate>
-        </GridView>
-    </StackPanel>
+    </ScrollViewer>
 </Page>

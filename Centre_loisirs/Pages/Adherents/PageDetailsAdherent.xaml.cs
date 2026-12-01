@@ -1,15 +1,19 @@
+using Centre_loisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -23,9 +27,51 @@ namespace Centre_loisirs
     /// </summary>
     public sealed partial class PageDetailsAdherent : Page
     {
+        private Adherent adherentCourant;
+        private ObservableCollection<Activite> listeActivites = new ObservableCollection<Activite>();
+
         public PageDetailsAdherent()
         {
             InitializeComponent();
+            gvActivitesParticipees.ItemsSource = listeActivites;
+        }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+
+            if (e.Parameter is Adherent adherent)
+            {
+                adherentCourant = adherent;
+                afficherInfosAdherent();
+                _ = chargerActivites();
+            }
+        }
+
+        private void afficherInfosAdherent()
+        {
+            if (adherentCourant == null) return;
+
+            txtNumero.Text = adherentCourant.NumeroIdentification;
+            txtNomComplet.Text = adherentCourant.NomComplet;
+            txtAdresse.Text = $"Adresse : {adherentCourant.Adresse}";
+            txtDateNaissance.Text = $"Date de naissance : {adherentCourant.DateNaissanceFormatee}";
+            txtAge.Text = $"Age : {adherentCourant.AgeAffiche}";
+        }
+
+        private async Task chargerActivites()
+        {
+            if (adherentCourant == null) return;
+
+            listeActivites.Clear();
+
+            //récupérer les activités de cet adherent
+            var activites = await SingletonAdherent.getInstance().getActivitesParAdherent(adherentCourant.NumeroIdentification);
+
+            foreach (var activite in activites)
+            {
+                listeActivites.Add(activite);
+            }
         }
     }
 }

@@ -15,6 +15,5 @@ namespace Centre_loisirs
         public decimal CoutOrganisation { get; set; }
         public decimal PrixVente { get; set; }
         public string ImageUrl { get; set; }
-        public double NoteMoyenne { get; set; } // pour affichage
     }
 }

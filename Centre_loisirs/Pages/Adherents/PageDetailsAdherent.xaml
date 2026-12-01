@@ -8,29 +8,31 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel Padding="15" Spacing="15">
-        <TextBlock x:Name="txtTitre" Text="Détails de l'adhérent" FontSize="25" FontWeight="Bold"/>
+    <ScrollViewer>
+        <StackPanel Padding="15" Spacing="15">
+            <TextBlock x:Name="txtTitre" Text="Détails de l'adhérent" FontSize="25" FontWeight="Bold"/>
 
-        <StackPanel Spacing="5">
-            <TextBlock x:Name="txtNumero" FontSize="16"/>
-            <TextBlock x:Name="txtNomComplet" FontSize="18" FontWeight="SemiBold"/>
-            <TextBlock x:Name="txtAdresse"/>
-            <TextBlock x:Name="txtDateNaissance"/>
-            <TextBlock x:Name="txtAge"/>
+            <StackPanel Spacing="5">
+                <TextBlock x:Name="txtNumero" FontSize="18" FontWeight="SemiBold"/>
+                <TextBlock x:Name="txtNomComplet" FontSize="16"/>
+                <TextBlock x:Name="txtAdresse"/>
+                <TextBlock x:Name="txtDateNaissance"/>
+                <TextBlock x:Name="txtAge"/>
+            </StackPanel>
+
+            <TextBlock Text="Activités auxquelles il participe" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,10"/>
+            <GridView x:Name="gvActivitesParticipees">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Activite">
+                        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5">
+                            <StackPanel>
+                                <TextBlock x:Name="txtNomActivite" Text="{x:Bind Nom}" FontWeight="Bold"/>
+                                <TextBlock x:Name="txtCategorie" Text="{x:Bind Categorie}" Foreground="Gray"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
         </StackPanel>
-
-        <TextBlock Text="Activités auxquelles il participe" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,10"/>
-        <GridView x:Name="gvActivitesParticipees">
-            <GridView.ItemTemplate>
-                <DataTemplate x:DataType="local:Activite">
-                    <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5">
-                        <StackPanel>
-                            <TextBlock x:Name="txtNomActivite" Text="{x:Bind Nom}" FontWeight="Bold"/>
-                            <TextBlock x:Name="txtCategorie" Text="{x:Bind Categorie}" Foreground="Gray"/>
-                        </StackPanel>
-                    </Border>
-                </DataTemplate>
-            </GridView.ItemTemplate>
-        </GridView>
-    </StackPanel>
+    </ScrollViewer>
 </Page>

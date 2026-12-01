@@ -16,5 +16,6 @@ namespace Centre_loisirs
         public int PlacesMax { get; set; }
 
         public string DateHeureFormatee => DateHeure.ToString("dd/MM/yyyy HH:mm");
+        public string PlacesDisponiblesAffiche => $"Places disponibles : {PlacesDisponibles}";
     }
 }
