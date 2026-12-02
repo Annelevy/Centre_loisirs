@@ -8,29 +8,31 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel Padding="15">
-        <StackPanel Orientation="Horizontal" Spacing="10">
-            <TextBlock x:Name="txtTitre" Text="Gestion des catégories" FontSize="25" FontWeight="Bold"/>
-            <Button x:Name="btnAjouterCategorie" Content="Ajouter" Click="btnAjouterCategorie_Click" VerticalAlignment="Center"/>
+    <ScrollViewer>
+        <StackPanel Padding="15">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock x:Name="txtTitre" Text="Gestion des catégories" FontSize="25" FontWeight="Bold"/>
+                <Button x:Name="btnAjouterCategorie" Content="Ajouter" Click="btnAjouterCategorie_Click" VerticalAlignment="Center"/>
+            </StackPanel>
+            <GridView x:Name="gvCategories" Margin="0,20,0,0">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Categorie">
+                        <Grid Background="White" Padding="10" Margin="10" BorderBrush="#E0E0E0" BorderThickness="1" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="txtNom" Text="{x:Bind Nom}" FontSize="16" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5">
+                                <Button x:Name="btnModifier" Content="Modifier" Click="btnModifier_Click" Tag="{x:Bind}"/>
+                                <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Tag="{x:Bind}" BorderThickness="0">
+                                    <SymbolIcon Symbol="Delete" Foreground="Red"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
         </StackPanel>
-        <GridView x:Name="gvCategories" Margin="0,20,0,0">
-            <GridView.ItemTemplate>
-                <DataTemplate x:DataType="local:Categorie">
-                    <Grid Background="White" Padding="10" Margin="10" BorderBrush="#E0E0E0" BorderThickness="1" ColumnSpacing="10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="200"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock x:Name="txtNom" Text="{x:Bind Nom}" FontSize="16" VerticalAlignment="Center"/>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5">
-                            <Button x:Name="btnModifier" Content="Modifier" Click="btnModifier_Click" Tag="{x:Bind}"/>
-                            <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Tag="{x:Bind}" BorderThickness="0">
-                                <SymbolIcon Symbol="Delete" Foreground="Red"/>
-                            </Button>
-                        </StackPanel>
-                    </Grid>
-                </DataTemplate>
-            </GridView.ItemTemplate>
-        </GridView>
-    </StackPanel>
+    </ScrollViewer>
 </Page>

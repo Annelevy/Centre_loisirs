@@ -362,6 +362,7 @@ namespace Centre_loisirs
             mbiSeances.Visibility = Visibility.Visible;
             mbiCategories.Visibility = Visibility.Visible;
             mbiAdministrateurs.Visibility = Visibility.Visible;
+            mbiStatistiques.Visibility = Visibility.Visible;
         }
 
         private void afficherMenusAdherent()
@@ -381,6 +382,7 @@ namespace Centre_loisirs
             mbiSeances.Visibility = Visibility.Collapsed;
             mbiCategories.Visibility = Visibility.Collapsed;
             mbiAdministrateurs.Visibility = Visibility.Collapsed;
+            mbiStatistiques.Visibility = Visibility.Collapsed;
         }
 
         private void bordures(Control control, bool erreur)

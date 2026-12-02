@@ -28,6 +28,36 @@ namespace Centre_loisirs.Singletons
             return instance;
         }
 
+        public async Task<Seance> getSeance(int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                select s.*, a.nom as nom_activite
+                from seances s
+                inner join activites a on s.id_activite = a.id_activite
+                where s.id_seance = @id";
+            commande.Parameters.AddWithValue("@id", idSeance);
+
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+
+            if (await r.ReadAsync())
+            {
+                return new Seance
+                {
+                    IdSeance = r.GetInt32("id_seance"),
+                    IdActivite = r.GetInt32("id_activite"),
+                    DateHeure = r.GetDateTime("date_heure"),
+                    PlacesDisponibles = r.GetInt32("places_disponibles"),
+                    PlacesMax = r.GetInt32("places_max"),
+                    NomActivite = r.GetString("nom_activite")
+                };
+            }
+            return null;
+        }
+
         public async Task<List<Seance>> getSeancesParActivite(int idActivite)
         {
             List<Seance> liste = new List<Seance>();
@@ -54,6 +84,35 @@ namespace Centre_loisirs.Singletons
                 liste.Add(seance);
             }
 
+            return liste;
+        }
+
+        public async Task<List<Adherent>> getParticipantsSeance(int idSeance)
+        {
+            List<Adherent> liste = new List<Adherent>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                select a.numero_identification, a.prenom, a.nom
+                from participations p
+                inner join adherents a on p.numero_identification = a.numero_identification
+                where p.id_seance = @id";
+            commande.Parameters.AddWithValue("@id", idSeance);
+
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                liste.Add(new Adherent
+                {
+                    NumeroIdentification = r.GetString("numero_identification"),
+                    Prenom = r.GetString("prenom"),
+                    Nom = r.GetString("nom")
+                });
+            }
             return liste;
         }
     }

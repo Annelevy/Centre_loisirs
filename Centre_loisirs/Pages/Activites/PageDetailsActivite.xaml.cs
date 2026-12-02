@@ -44,7 +44,7 @@ namespace Centre_loisirs
             {
                 activiteCourante = activite;
                 afficherInfosActivite();
-                _ = chargerSeances();
+                chargerSeances();
             }
         }
 
@@ -71,6 +71,14 @@ namespace Centre_loisirs
             foreach (var seance in seances)
             {
                 listeSeances.Add(seance);
+            }
+        }
+
+        private void gvSeances_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            if (e.ClickedItem is Seance seance)
+            {
+                Frame.Navigate(typeof(PageDetailsSeance), seance.IdSeance);
             }
         }
     }

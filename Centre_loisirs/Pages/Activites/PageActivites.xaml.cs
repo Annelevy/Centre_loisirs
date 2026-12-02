@@ -80,13 +80,9 @@ namespace Centre_loisirs
 
         private void gvActivites_ItemClick(object sender, ItemClickEventArgs e)
         {
-            if (SessionUtilisateur.EstAdmin)
+            if (e.ClickedItem is Activite activite)
             {
-                var activite = e.ClickedItem as Activite;
-                if (activite != null)
-                {
-                    Frame.Navigate(typeof(PageDetailsActivite), activite);
-                }
+                Frame.Navigate(typeof(PageDetailsActivite), activite);
             }
         }
     }

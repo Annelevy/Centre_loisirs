@@ -8,20 +8,22 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel Padding="15">
-        <TextBlock x:Name="txtTitre" Text="Ajouter un administrateur" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
+    <ScrollViewer>
+        <StackPanel Padding="15">
+            <TextBlock x:Name="txtTitre" Text="Ajouter un administrateur" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
 
-        <StackPanel Spacing="15">
-            <TextBox x:Name="tbxNomUtilisateur" Header="Nom d'utilisateur"/>
-            <TextBlock x:Name="txtErreurNomUtilisateur" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+            <StackPanel Spacing="15">
+                <TextBox x:Name="tbxNomUtilisateur" Header="Nom d'utilisateur"/>
+                <TextBlock x:Name="txtErreurNomUtilisateur" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <PasswordBox x:Name="pbxMotDePasse" Header="Mot de passe"/>
-            <TextBlock x:Name="txtErreurMotDePasse" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+                <PasswordBox x:Name="pbxMotDePasse" Header="Mot de passe"/>
+                <TextBlock x:Name="txtErreurMotDePasse" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <PasswordBox x:Name="pbxConfirmationMotDePasse" Header="Confirmation du mot de passe"/>
-            <TextBlock x:Name="txtErreurConfirmation" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+                <PasswordBox x:Name="pbxConfirmationMotDePasse" Header="Confirmation du mot de passe"/>
+                <TextBlock x:Name="txtErreurConfirmation" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <Button x:Name="btnCreerAdministrateur" Content="Créer" Click="btnCreerAdministrateur_Click" HorizontalAlignment="Right"/>
+                <Button x:Name="btnCreerAdministrateur" Content="Créer" Click="btnCreerAdministrateur_Click" HorizontalAlignment="Right"/>
+            </StackPanel>
         </StackPanel>
-    </StackPanel>
+    </ScrollViewer>
 </Page>

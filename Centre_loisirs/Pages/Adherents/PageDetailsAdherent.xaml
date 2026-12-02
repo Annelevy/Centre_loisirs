@@ -20,12 +20,12 @@
                 <TextBlock x:Name="txtAge"/>
             </StackPanel>
 
-            <TextBlock Text="Activités auxquelles il participe" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,10"/>
+            <TextBlock Text="Activités" FontSize="18" FontWeight="SemiBold" Margin="0,5,0,5"/>
             <GridView x:Name="gvActivitesParticipees">
                 <GridView.ItemTemplate>
                     <DataTemplate x:DataType="local:Activite">
                         <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5">
-                            <StackPanel>
+                            <StackPanel Width="180">
                                 <TextBlock x:Name="txtNomActivite" Text="{x:Bind Nom}" FontWeight="Bold"/>
                                 <TextBlock x:Name="txtCategorie" Text="{x:Bind Categorie}" Foreground="Gray"/>
                             </StackPanel>

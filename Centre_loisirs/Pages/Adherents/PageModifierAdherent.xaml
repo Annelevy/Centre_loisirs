@@ -8,27 +8,29 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel Padding="15">
-        <TextBlock x:Name="txtTitre" Text="Modifier un adhérent" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
+    <ScrollViewer>
+        <StackPanel Padding="15">
+            <TextBlock x:Name="txtTitre" Text="Modifier un adhérent" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
 
-        <StackPanel Spacing="15">
-            <NumberBox x:Name="nbrNumeroIdentification" Header="Numéro d'identification" IsEnabled="False"/>
-            <TextBox x:Name="tbxNom" Header="Nom"/>
-            <TextBlock x:Name="txtErreurNom" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+            <StackPanel Spacing="15">
+                <NumberBox x:Name="nbrNumeroIdentification" Header="Numéro d'identification" IsEnabled="False"/>
+                <TextBox x:Name="tbxNom" Header="Nom"/>
+                <TextBlock x:Name="txtErreurNom" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <TextBox x:Name="tbxPrenom" Header="Prénom"/>
-            <TextBlock x:Name="txtErreurPrenom" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+                <TextBox x:Name="tbxPrenom" Header="Prénom"/>
+                <TextBlock x:Name="txtErreurPrenom" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <TextBox x:Name="tbxAdresse" Header="Adresse"/>
-            <TextBlock x:Name="txtErreurAdresse" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+                <TextBox x:Name="tbxAdresse" Header="Adresse"/>
+                <TextBlock x:Name="txtErreurAdresse" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <DatePicker x:Name="dpDateNaissance" Header="Date de naissance"/>
-            <TextBlock x:Name="txtErreurDateNaissance" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+                <DatePicker x:Name="dpDateNaissance" Header="Date de naissance"/>
+                <TextBlock x:Name="txtErreurDateNaissance" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <NumberBox x:Name="nbrAge" Header="Âge" IsEnabled="False" Minimum="18"/>
-            <TextBlock x:Name="txtErreurAge" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+                <NumberBox x:Name="nbrAge" Header="Âge" IsEnabled="False" Minimum="18"/>
+                <TextBlock x:Name="txtErreurAge" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-            <Button x:Name="btnModifierAdherent" Content="Enregistrer" Click="btnModifierAdherent_Click" HorizontalAlignment="Right"/>
+                <Button x:Name="btnModifierAdherent" Content="Enregistrer" Click="btnModifierAdherent_Click" HorizontalAlignment="Right"/>
+            </StackPanel>
         </StackPanel>
-    </StackPanel>
+    </ScrollViewer>
 </Page>

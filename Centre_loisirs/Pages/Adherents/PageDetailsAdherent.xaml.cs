@@ -44,7 +44,7 @@ namespace Centre_loisirs
             {
                 adherentCourant = adherent;
                 afficherInfosAdherent();
-                _ = chargerActivites();
+                chargerActivites();
             }
         }
 
