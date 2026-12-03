@@ -26,21 +26,18 @@
             <MenuBarItem x:Name="mbiActivites" Title="Activités">
                 <MenuFlyoutItem x:Name="mfiListeActivites" Text="Liste des activités" Tag="activites" Click="gestion_clic_item_menu"/>
                 <MenuFlyoutItem x:Name="mfiAjoutActivite" Text="Ajouter une activité" Tag="ajoutActivite" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
-                <MenuFlyoutItem x:Name="mfiModifierActivite" Text="Modifier une activité" Tag="modifierActivite" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
             </MenuBarItem>
 
             <!-- Adhérents -->
             <MenuBarItem x:Name="mbiAdherents" Title="Adhérents">
                 <MenuFlyoutItem x:Name="mfiListeAdherents" Text="Liste des adhérents" Tag="adherents" Click="gestion_clic_item_menu"/>
                 <MenuFlyoutItem x:Name="mfiAjoutAdherent" Text="Ajouter un adhérent" Tag="ajoutAdherent" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
-                <MenuFlyoutItem x:Name="mfiModifierAdherent" Text="Modifier un adhérent" Tag="modifierAdherent" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
             </MenuBarItem>
 
             <!-- Séances -->
             <MenuBarItem x:Name="mbiSeances" Title="Séances" Visibility="Collapsed">
                 <MenuFlyoutItem x:Name="mfiAjoutSeance" Text="Ajouter une séance" Tag="ajoutSeance" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
                 <MenuFlyoutItem x:Name="mfiChoixSeance" Text="Choisir une séance" Tag="choixSeance" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
-                <MenuFlyoutItem x:Name="mfiModifierSeance" Text="Modifier une séance" Tag="modifierSeance" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
             </MenuBarItem>
 
             <!-- Catégories -->

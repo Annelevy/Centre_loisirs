@@ -32,6 +32,8 @@ namespace Centre_loisirs
         public PageDetailsSeance()
         {
             InitializeComponent();
+            afficherControlesAdmin();
+            cacherControlesAdmin();
             gvParticipants.ItemsSource = listeParticipants;
         }
 
@@ -58,6 +60,59 @@ namespace Centre_loisirs
             var participants = await SingletonSeance.getInstance().getParticipantsSeance(idSeance);
             foreach (var p in participants)
                 listeParticipants.Add(p);
+        }
+
+        ///////////////////a faire
+        ///////////////////
+        ///////////////////
+        private void btnModifier_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(PageModifierSeance));
+        }
+
+        private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
+        {
+            if (seanceCourante == null) return;
+
+            ContentDialog dialog = new ContentDialog();
+            dialog.XamlRoot = this.XamlRoot;
+            dialog.Title = "Suppression de séance";
+            dialog.PrimaryButtonText = "Oui";
+            dialog.CloseButtonText = "Annuler";
+            dialog.DefaultButton = ContentDialogButton.Primary;
+            dialog.Content = $"Voulez-vous supprimer la séance {seanceCourante.IdSeance} du {seanceCourante.DateHeureFormatee} ?";
+
+            ContentDialogResult resultat = await dialog.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                await SingletonSeance.getInstance().supprimerSeance(seanceCourante.IdSeance);
+                //ptit message de succès
+                infoBarSucces.Message = $"Séance {seanceCourante.IdSeance} supprimée avec succès.";
+                infoBarSucces.IsOpen = true;
+                await Task.Delay(2000);
+                infoBarSucces.IsOpen = false;
+                Frame.GoBack();
+            }
+        }
+
+        //Vsibilité des contrôles
+        private void afficherControlesAdmin()
+        {
+            if (SessionUtilisateur.EstAdmin)
+            {
+                btnModifier.Visibility = Visibility.Visible;
+                btnSupprimer.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void cacherControlesAdmin()
+        {
+            if (!SessionUtilisateur.EstAdmin)
+            {
+                btnModifier.Visibility = Visibility.Collapsed;
+                btnSupprimer.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }

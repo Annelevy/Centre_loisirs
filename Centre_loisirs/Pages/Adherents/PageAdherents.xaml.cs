@@ -29,6 +29,8 @@ namespace Centre_loisirs
         public PageAdherents()
         {
             InitializeComponent();
+            afficherControlesAdmin();
+            cacherControlesAdmin();
             gvAdherents.ItemsSource = SingletonAdherent.getInstance().ListeAdherents;
             charger();
         }
@@ -53,29 +55,39 @@ namespace Centre_loisirs
             }
         }
 
-        private void btnAjouterAdherent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void btnExporterAdherents_Click(object sender, RoutedEventArgs e)
         {
-
+            exporterCSV();
         }
 
-        private void btnDetails_Click(object sender, RoutedEventArgs e)
+        private async Task exporterCSV()
         {
+            var picker = new Windows.Storage.Pickers.FileSavePicker();
 
-        }
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
 
-        private void btnModifier_Click(object sender, RoutedEventArgs e)
-        {
+            picker.SuggestedFileName = "liste_adherents";
+            picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
 
-        }
+            Windows.Storage.StorageFile monFichier = await picker.PickSaveFileAsync();
 
-        private void btnSupprimer_Click(object sender, RoutedEventArgs e)
-        {
+            if (monFichier != null)
+            {
+                var liste = SingletonAdherent.getInstance().ListeAdherents;
 
+                var lignes = new List<string>
+                {
+                    "NumeroIdentification;Nom;Prenom;Adresse;DateNaissance;Age"
+                };
+
+                foreach (var adherent in liste)
+                {
+                    lignes.Add($"{adherent.NumeroIdentification};{adherent.Nom};{adherent.Prenom};{adherent.Adresse};{adherent.DateNaissance};{adherent.Age}");
+                }
+
+                await Windows.Storage.FileIO.WriteLinesAsync(monFichier, lignes, Windows.Storage.Streams.UnicodeEncoding.Utf8);
+            }
         }
 
         private void gvAdherents_ItemClick(object sender, ItemClickEventArgs e)
@@ -87,6 +99,23 @@ namespace Centre_loisirs
                 {
                     Frame.Navigate(typeof(PageDetailsAdherent), adherent);
                 }
+            }
+        }
+
+        //Vsibilité des contrôles
+        private void afficherControlesAdmin()
+        {
+            if (SessionUtilisateur.EstAdmin)
+            {
+                btnExporterAdherents.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void cacherControlesAdmin()
+        {
+            if (!SessionUtilisateur.EstAdmin)
+            {
+                btnExporterAdherents.Visibility = Visibility.Collapsed;
             }
         }
     }

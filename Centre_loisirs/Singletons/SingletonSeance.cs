@@ -12,12 +12,14 @@ namespace Centre_loisirs.Singletons
     internal class SingletonSeance
     {
         string connectionString;
+        ObservableCollection<Seance> listeSeances;
 
         static SingletonSeance instance = null;
 
         private SingletonSeance()
         {
             connectionString = ConnexionBD.ConnectionString;
+            listeSeances = new ObservableCollection<Seance>();
         }
 
         public static SingletonSeance getInstance()
@@ -28,6 +30,9 @@ namespace Centre_loisirs.Singletons
             return instance;
         }
 
+        public ObservableCollection<Seance> ListeSeances => listeSeances;
+
+        //Affichage
         public async Task<Seance> getSeance(int idSeance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -58,6 +63,7 @@ namespace Centre_loisirs.Singletons
             return null;
         }
 
+        //Affichage séance d'une activité
         public async Task<List<Seance>> getSeancesParActivite(int idActivite)
         {
             List<Seance> liste = new List<Seance>();
@@ -87,6 +93,7 @@ namespace Centre_loisirs.Singletons
             return liste;
         }
 
+        //Affichage participants d'une séance
         public async Task<List<Adherent>> getParticipantsSeance(int idSeance)
         {
             List<Adherent> liste = new List<Adherent>();
@@ -114,6 +121,28 @@ namespace Centre_loisirs.Singletons
                 });
             }
             return liste;
+        }
+
+        //Suppression
+        public async Task supprimerSeance(int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "delete from seances where id_seance = @idSeance";
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Seance seance = listeSeances.FirstOrDefault(c => c.IdSeance == idSeance);
+
+                if (seance != null)
+                {
+                    listeSeances.Remove(seance);
+                }
+            }
         }
     }
 }

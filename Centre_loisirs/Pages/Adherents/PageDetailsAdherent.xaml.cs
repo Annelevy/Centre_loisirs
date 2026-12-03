@@ -73,5 +73,39 @@ namespace Centre_loisirs
                 listeActivites.Add(activite);
             }
         }
+
+        ///////////////////a faire
+        ///////////////////
+        ///////////////////
+        private void btnModifier_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(PageModifierAdherent));
+        }
+
+        private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
+        {
+            if (adherentCourant == null) return;
+
+            ContentDialog dialog = new ContentDialog();
+            dialog.XamlRoot = this.XamlRoot;
+            dialog.Title = "Suppression d'adhérent";
+            dialog.PrimaryButtonText = "Oui";
+            dialog.CloseButtonText = "Annuler";
+            dialog.DefaultButton = ContentDialogButton.Primary;
+            dialog.Content = $"Voulez-vous supprimer {adherentCourant.NomComplet} ({adherentCourant.NumeroIdentification}) ?";
+
+            ContentDialogResult resultat = await dialog.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                await SingletonAdherent.getInstance().supprimerAdherent(adherentCourant.NumeroIdentification);
+                //ptit message de succès
+                infoBarSucces.Message = $"{adherentCourant.NomComplet} supprimé avec succès.";
+                infoBarSucces.IsOpen = true;
+                await Task.Delay(2000);
+                infoBarSucces.IsOpen = false;
+                Frame.GoBack();
+            }
+        }
     }
 }

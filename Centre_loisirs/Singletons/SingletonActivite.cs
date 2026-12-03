@@ -32,6 +32,7 @@ namespace Centre_loisirs.Singletons
 
         public ObservableCollection<Activite> ListeActivites => listeActivites;
 
+        //Affichage
         public async Task chargerActivites() //charge la liste avec tous les activites
         {
             List<Activite> tempListe = new List<Activite>(); //Liste temporaire pour recueillir les données
@@ -73,6 +74,63 @@ namespace Centre_loisirs.Singletons
             foreach (Activite activite in tempListe)
             {
                 listeActivites.Add(activite);
+            }
+        }
+
+        //Ajout
+        public async Task ajouterActivite(string nom, int idCategorie, decimal coutOrganisation, decimal prixVente, string imageURL)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                insert into activites (nom, id_categorie, cout_organisation, prix_vente, image_url) 
+                values (@nom, @idCategorie, @coutOrganisation, @prixVente, @imageURL);
+                select last_insert_id();";
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@idCategorie", idCategorie);
+            commande.Parameters.AddWithValue("@coutOrganisation", coutOrganisation);
+            commande.Parameters.AddWithValue("@prixVente", prixVente);
+            commande.Parameters.AddWithValue("@imageURL", imageURL);
+
+            await con.OpenAsync();
+            int nouvelId = Convert.ToInt32(await commande.ExecuteScalarAsync());
+
+            if (nouvelId > 0)
+            {
+                Activite activite = new Activite
+                {
+                    IdActivite = nouvelId,
+                    Nom = nom,
+                    IdCategorie = idCategorie,
+                    CoutOrganisation = coutOrganisation,
+                    PrixVente = prixVente,
+                    ImageUrl = imageURL
+                };
+
+                listeActivites.Add(activite);
+            }
+        }
+
+        //Suppression
+        public async Task supprimerActivite(int idActivite)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "delete from activites where id_activite = @idActivite";
+            commande.Parameters.AddWithValue("@idActivite", idActivite);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Activite activite = listeActivites.FirstOrDefault(c => c.IdActivite == idActivite);
+
+                if (activite != null)
+                {
+                    listeActivites.Remove(activite);
+                }
             }
         }
     }

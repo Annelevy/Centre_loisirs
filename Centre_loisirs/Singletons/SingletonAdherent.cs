@@ -53,6 +53,7 @@ namespace Centre_loisirs.Singletons
             return null;
         }
 
+        //Affichage
         public async Task chargerAdherents() //charge la liste avec tous les adherents
         {
             List<Adherent> tempListe = new List<Adherent>(); //Liste temporaire pour recueillir les données
@@ -93,6 +94,7 @@ namespace Centre_loisirs.Singletons
             }
         }
 
+        //Affichage activités d'un adherent
         public async Task<List<Activite>> getActivitesParAdherent(string numeroIdentification)
         {
             List<Activite> liste = new List<Activite>();
@@ -124,6 +126,28 @@ namespace Centre_loisirs.Singletons
             }
 
             return liste;
+        }
+
+        //Suppression
+        public async Task supprimerAdherent(string idAdherent)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "delete from adherents where numero_identification = @idAdherent";
+            commande.Parameters.AddWithValue("@idAdherent", idAdherent);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                Adherent adherent = listeAdherents.FirstOrDefault(c => c.NumeroIdentification == idAdherent);
+
+                if (adherent != null)
+                {
+                    listeAdherents.Remove(adherent);
+                }
+            }
         }
     }
 }

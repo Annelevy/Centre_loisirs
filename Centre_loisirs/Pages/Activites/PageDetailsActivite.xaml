@@ -10,7 +10,14 @@
 
     <ScrollViewer>
         <StackPanel Padding="15" Spacing="15">
-            <TextBlock x:Name="txtTitre" Text="Détails de l'activité" FontSize="25" FontWeight="Bold"/>
+            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
+                     Message="Activité supprimée avec succès." Margin="0,0,0,10"/>
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,5,0,0">
+                <TextBlock x:Name="txtTitre" Text="Détails de l'activité" FontSize="25" FontWeight="Bold"/>
+                <!-- Boutons admin -->
+                <Button x:Name="btnModifier" Click="btnModifier_Click" Content="Modifier" Visibility="Collapsed"/>
+                <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Content="Supprimer" Foreground="Red" Visibility="Collapsed"/>
+            </StackPanel>
 
             <StackPanel Spacing="5">
                 <Image x:Name="imgActivite" Height="200" HorizontalAlignment="Left"/>

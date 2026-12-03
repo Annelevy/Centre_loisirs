@@ -32,6 +32,7 @@ namespace Centre_loisirs
         {
             InitializeComponent();
             GestionFenetre.FenetrePrincipale = this;
+            initialiserControlesAdmin();
             mainFrame.Navigate(typeof(PageActivites));
         }
 
@@ -75,6 +76,7 @@ namespace Centre_loisirs
                     mainFrame.Navigate(typeof(PageModifierSeance));
                     break;
 
+                //categories
                 case "categories":
                     mainFrame.Navigate(typeof(PageCategories));
                     break;
@@ -198,6 +200,7 @@ namespace Centre_loisirs
                         barreInfoUtilisateur.Background = new SolidColorBrush(Colors.Green);
                         SessionUtilisateur.connecterAdherent(tbxNumero.Text, nomComplet);
                         afficherMenusAdherent();
+                        mainFrame.Navigate(typeof(PageActivites));
                     }
                     else
                     {
@@ -233,12 +236,14 @@ namespace Centre_loisirs
 
             var tbxNom = new TextBox
             {
+                Text="admin",
                 Header = "Nom d'utilisateur",
                 PlaceholderText = "Entrez votre nom d'utilisateur"
             };
 
             var pbxMdp = new PasswordBox
             {
+                Password="1234",
                 Header = "Mot de passe",
                 PlaceholderText = "Entrez votre mot de passe"
             };
@@ -286,6 +291,7 @@ namespace Centre_loisirs
                         barreInfoUtilisateur.Background = new SolidColorBrush(Colors.Green);
                         SessionUtilisateur.connecterAdmin(nomAdmin);
                         afficherMenusAdmin();
+                        mainFrame.Navigate(typeof(PageActivites));
                     }
                     else
                     {
@@ -308,6 +314,42 @@ namespace Centre_loisirs
             await dialog.ShowAsync();
         }
 
+        //Vsibilité des contrôles
+        private List<FrameworkElement> controlesAdmin;
+
+        private void initialiserControlesAdmin()
+        {
+            controlesAdmin = new List<FrameworkElement>
+            {
+                mfiAjoutActivite,
+                mfiAjoutAdherent,
+                mfiAjoutSeance,
+                mbiSeances,
+                mbiCategories,
+                mbiAdministrateurs,
+                mbiStatistiques
+            };
+        }
+
+        private void afficherMenusAdmin()
+        {
+            foreach (var controle in controlesAdmin)
+                controle.Visibility = Visibility.Visible;
+        }
+
+        private void cacherMenusAdmin()
+        {
+            foreach (var controle in controlesAdmin)
+                controle.Visibility = Visibility.Collapsed;
+        }
+
+        private void afficherMenusAdherent()
+        {
+            mbiSeances.Visibility = Visibility.Visible;
+            mfiChoixSeance.Visibility = Visibility.Visible;
+        }
+
+        //Erreurs
         private bool validationAdherent(TextBox tbxNumero)
         {
             bool valide = true;
@@ -350,41 +392,6 @@ namespace Centre_loisirs
 
             return valide;
         }
-
-        private void afficherMenusAdmin()
-        {
-            mfiAjoutActivite.Visibility = Visibility.Visible;
-            mfiModifierActivite.Visibility = Visibility.Visible;
-            mfiAjoutAdherent.Visibility = Visibility.Visible;
-            mfiModifierAdherent.Visibility = Visibility.Visible;
-            mfiAjoutSeance.Visibility = Visibility.Visible;
-            mfiModifierSeance.Visibility = Visibility.Visible;
-            mbiSeances.Visibility = Visibility.Visible;
-            mbiCategories.Visibility = Visibility.Visible;
-            mbiAdministrateurs.Visibility = Visibility.Visible;
-            mbiStatistiques.Visibility = Visibility.Visible;
-        }
-
-        private void afficherMenusAdherent()
-        {
-            mbiSeances.Visibility = Visibility.Visible;
-            mfiChoixSeance.Visibility = Visibility.Visible;
-        }
-
-        private void cacherMenusAdmin()
-        {
-            mfiAjoutActivite.Visibility = Visibility.Collapsed;
-            mfiModifierActivite.Visibility = Visibility.Collapsed;
-            mfiAjoutAdherent.Visibility = Visibility.Collapsed;
-            mfiModifierAdherent.Visibility = Visibility.Collapsed;
-            mfiAjoutSeance.Visibility = Visibility.Collapsed;
-            mfiModifierSeance.Visibility = Visibility.Collapsed;
-            mbiSeances.Visibility = Visibility.Collapsed;
-            mbiCategories.Visibility = Visibility.Collapsed;
-            mbiAdministrateurs.Visibility = Visibility.Collapsed;
-            mbiStatistiques.Visibility = Visibility.Collapsed;
-        }
-
         private void bordures(Control control, bool erreur)
         {
             if (erreur)

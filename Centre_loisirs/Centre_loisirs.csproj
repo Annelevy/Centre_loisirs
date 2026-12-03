@@ -14,7 +14,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Pages\Personnes\PageAdherents.xaml" />
+    <None Remove="Pages\Categories\PageAjoutCategorie.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -50,7 +50,7 @@
     <Folder Include="Pages\Seances\" />
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Pages\Personnes\PageAdherents.xaml">
+    <Page Update="Pages\Categories\PageAjoutCategorie.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
