@@ -67,6 +67,8 @@ namespace Centre_loisirs
 
             //récupérer les activités de cet adherent
             var activites = await SingletonAdherent.getInstance().getActivitesParAdherent(adherentCourant.NumeroIdentification);
+            int nb = await SingletonAdherent.getInstance().getNbParticipations(adherentCourant.NumeroIdentification);
+            txtNbParticipations.Text = $"({nb} participation(s))";
 
             foreach (var activite in activites)
             {

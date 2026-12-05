@@ -27,7 +27,10 @@
                 <TextBlock x:Name="txtAge"/>
             </StackPanel>
 
-            <TextBlock Text="Activités" FontSize="18" FontWeight="SemiBold" Margin="0,5,0,5"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Activités" FontSize="18" FontWeight="SemiBold"/>
+                <TextBlock x:Name="txtNbParticipations" FontSize="16" Foreground="Gray"/>
+            </StackPanel>
             <GridView x:Name="gvActivitesParticipees">
                 <GridView.ItemTemplate>
                     <DataTemplate x:DataType="local:Activite">

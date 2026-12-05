@@ -1,3 +1,4 @@
+using Centre_loisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -5,11 +6,13 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -26,6 +29,103 @@ namespace Centre_loisirs
         public PageChoixSeance()
         {
             InitializeComponent();
+            charger();
+        }
+
+        private async Task charger()
+        {
+            prRing.Visibility = Visibility.Visible;
+            prRing.IsActive = true;
+
+            try
+            {
+                var activites = await SingletonSeance.getInstance().getSeancesGroupeesParActivite();
+                icActivites.ItemsSource = activites;
+            }
+            catch (MySqlException ex)
+            {
+                //
+            }
+            finally
+            {
+                prRing.Visibility = Visibility.Collapsed;
+                prRing.IsActive = false;
+            }
+        }
+
+        private async void btnInscrire_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is int idSeance)
+            {
+                string numero = SessionUtilisateur.Identifiant;
+
+                try
+                {
+                    bool succes = await SingletonSeance.getInstance().inscrireAdherent(numero, idSeance);
+
+                    if (succes)
+                    {
+                        //Message de succès
+                        ContentDialog dialog = new ContentDialog
+                        {
+                            XamlRoot = this.XamlRoot,
+                            Title = "Inscription",
+                            Content = "Inscription réussie !",
+                            CloseButtonText = "OK"
+                        };
+                        await dialog.ShowAsync();
+                        await charger();
+                    }
+                }
+                catch (MySqlException ex)
+                {
+                    ContentDialog dialog = new ContentDialog
+                    {
+                        XamlRoot = this.XamlRoot,
+                        Title = "Erreur",
+                        Content = ex.Message,
+                        CloseButtonText = "OK"
+                    };
+                    await dialog.ShowAsync();
+                }
+            }
+        }
+
+        private async void btnDesinscrire_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is int idSeance)
+            {
+                string numero = SessionUtilisateur.Identifiant;
+
+                try
+                {
+                    bool succes = await SingletonSeance.getInstance().desinscrireAdherent(numero, idSeance);
+
+                    if (succes)
+                    {
+                        ContentDialog dialog = new ContentDialog
+                        {
+                            XamlRoot = this.XamlRoot,
+                            Title = "Désinscription",
+                            Content = "Désinscription réussie !",
+                            CloseButtonText = "OK"
+                        };
+                        await dialog.ShowAsync();
+                        await charger();
+                    }
+                }
+                catch (MySqlException ex)
+                {
+                    ContentDialog dialog = new ContentDialog
+                    {
+                        XamlRoot = this.XamlRoot,
+                        Title = "Erreur",
+                        Content = ex.Message,
+                        CloseButtonText = "OK"
+                    };
+                    await dialog.ShowAsync();
+                }
+            }
         }
     }
 }

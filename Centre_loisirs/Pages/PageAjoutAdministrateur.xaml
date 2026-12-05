@@ -10,6 +10,8 @@
 
     <ScrollViewer>
         <StackPanel Padding="15">
+            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
+                    Message="Administrateur ajouté avec succès." Margin="0,0,0,10"/>
             <TextBlock x:Name="txtTitre" Text="Ajouter un administrateur" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
 
             <StackPanel Spacing="15">
@@ -22,7 +24,7 @@
                 <PasswordBox x:Name="pbxConfirmationMotDePasse" Header="Confirmation du mot de passe"/>
                 <TextBlock x:Name="txtErreurConfirmation" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-                <Button x:Name="btnCreerAdministrateur" Content="Créer" Click="btnCreerAdministrateur_Click" HorizontalAlignment="Right"/>
+                <Button x:Name="btnCreerAdministrateur" Content="Créer" Click="btnCreerAdministrateur_Click"/>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

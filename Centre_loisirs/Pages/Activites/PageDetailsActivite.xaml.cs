@@ -69,6 +69,8 @@ namespace Centre_loisirs
 
             //récupérer les séances de cette activité
             var seances = await SingletonSeance.getInstance().getSeancesParActivite(activiteCourante.IdActivite);
+            int nb = await SingletonActivite.getInstance().getNbSeances(activiteCourante.IdActivite);
+            txtNbSeances.Text = $"({nb} séance(s))";
 
             foreach (var seance in seances)
             {

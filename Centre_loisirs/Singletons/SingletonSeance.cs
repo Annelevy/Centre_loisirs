@@ -32,7 +32,54 @@ namespace Centre_loisirs.Singletons
 
         public ObservableCollection<Seance> ListeSeances => listeSeances;
 
-        //Affichage
+        //Affichae dans page de choix de séance
+        public async Task<List<Activite>> getSeancesGroupeesParActivite()
+        {
+            var dictionnaire = new Dictionary<int, Activite>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                select s.*, a.nom as nom_activite, a.id_categorie
+                from seances s
+                inner join activites a on s.id_activite = a.id_activite
+                order by a.nom, s.date_heure";
+
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                int idActivite = r.GetInt32("id_activite");
+
+                if (!dictionnaire.ContainsKey(idActivite))
+                {
+                    dictionnaire[idActivite] = new Activite
+                    {
+                        IdActivite = idActivite,
+                        Nom = r.GetString("nom_activite"),
+                        IdCategorie = r.GetInt32("id_categorie")
+                    };
+                }
+
+                var seance = new Seance
+                {
+                    IdSeance = r.GetInt32("id_seance"),
+                    IdActivite = idActivite,
+                    DateHeure = r.GetDateTime("date_heure"),
+                    PlacesDisponibles = r.GetInt32("places_disponibles"),
+                    PlacesMax = r.GetInt32("places_max")
+                };
+
+                dictionnaire[idActivite].Seances.Add(seance);
+                seance.EstInscrit = await estInscritASeance(SessionUtilisateur.Identifiant, seance.IdSeance);
+            }
+
+            return dictionnaire.Values.ToList();
+        }
+
+        //Affichage page détails séance
         public async Task<Seance> getSeance(int idSeance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -63,7 +110,7 @@ namespace Centre_loisirs.Singletons
             return null;
         }
 
-        //Affichage séance d'une activité
+        //Affichage séances d'une activité
         public async Task<List<Seance>> getSeancesParActivite(int idActivite)
         {
             List<Seance> liste = new List<Seance>();
@@ -121,6 +168,88 @@ namespace Centre_loisirs.Singletons
                 });
             }
             return liste;
+        }
+
+        //Inscription
+        public async Task<bool> inscrireAdherent(string numeroIdentification, int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "call sp_inscrire_adherent(@numero, @idSeance)";
+            commande.Parameters.AddWithValue("@numero", numeroIdentification);
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+            try
+            {
+                await con.OpenAsync();
+                await commande.ExecuteNonQueryAsync();
+                return true;
+            }
+            catch (MySqlException ex)
+            {
+                throw;
+            }
+        }
+
+        public async Task<bool> estInscritASeance(string numero, int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "select count(*) from participations where numero_identification = @numero and id_seance = @id";
+            commande.Parameters.AddWithValue("@numero", numero);
+            commande.Parameters.AddWithValue("@id", idSeance);
+
+            await con.OpenAsync();
+            var result = await commande.ExecuteScalarAsync();
+            return Convert.ToInt32(result) > 0;
+        }
+
+        public async Task<bool> desinscrireAdherent(string numeroIdentification, int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "call sp_annuler_inscription(@numero, @idSeance)";
+            commande.Parameters.AddWithValue("@numero", numeroIdentification);
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+            return true;
+        }
+
+        //Ajout
+        public async Task ajouterSeance(int idActivite, DateTime dateHeure, int placesMax)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                insert into seances (id_activite, date_heure, places_disponibles, places_max) 
+                values (@idActivite, @dateHeure, @placesMax, @placesMax);
+                select last_insert_id();";
+            commande.Parameters.AddWithValue("@idActivite", idActivite);
+            commande.Parameters.AddWithValue("@dateHeure", dateHeure);
+            commande.Parameters.AddWithValue("@placesMax", placesMax);
+
+            await con.OpenAsync();
+            int nouvelId = Convert.ToInt32(await commande.ExecuteScalarAsync());
+
+            if (nouvelId > 0)
+            {
+                Seance seance = new Seance
+                {
+                    IdSeance = nouvelId,
+                    IdActivite = idActivite,
+                    DateHeure = dateHeure,
+                    PlacesDisponibles = placesMax,//même nb de places dispos que de places max au départ
+                    PlacesMax = placesMax
+                };
+
+                listeSeances.Add(seance);
+            }
         }
 
         //Suppression

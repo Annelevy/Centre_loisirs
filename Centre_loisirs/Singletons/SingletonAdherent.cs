@@ -37,7 +37,7 @@ namespace Centre_loisirs.Singletons
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "SELECT prenom, nom FROM adherents WHERE numero_identification = @numeroIdentification";
+            commande.CommandText = "select prenom, nom from adherents where numero_identification = @numeroIdentification";
             commande.Parameters.AddWithValue("@numeroIdentification", numeroIdentification);
 
             await con.OpenAsync();
@@ -126,6 +126,44 @@ namespace Centre_loisirs.Singletons
             }
 
             return liste;
+        }
+
+        //Nb de participations
+        public async Task<int> getNbParticipations(string numIdentification)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "select fn_nb_participations_adherent(@numIdentification)";
+            commande.Parameters.AddWithValue("@numIdentification", numIdentification);
+
+            await con.OpenAsync();
+            var result = await commande.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
+        //Ajout
+        public async Task ajouterAdherent(string nom, string prenom, string adresse, DateTime dateNaissance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                insert into adherents (nom, prenom, adresse, date_naissance) 
+                values (@nom, @prenom, @adresse, @dateNaissance)";
+            commande.Parameters.AddWithValue("@nom", nom);
+            commande.Parameters.AddWithValue("@prenom", prenom);
+            commande.Parameters.AddWithValue("@adresse", adresse);
+            commande.Parameters.AddWithValue("@dateNaissance", dateNaissance);
+
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+
+            if (i > 0)
+            {
+                // Recharge la liste pour avoir le numéro généré par le trigger
+                await chargerAdherents();
+            }
         }
 
         //Suppression

@@ -10,6 +10,8 @@
 
     <ScrollViewer>
         <StackPanel Padding="15">
+            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
+                    Message="Adhérent ajouté avec succès." Margin="0,0,0,10"/>
             <TextBlock x:Name="txtTitre" Text="Ajouter un adhérent" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
 
             <StackPanel Spacing="15">
@@ -22,13 +24,13 @@
                 <TextBox x:Name="tbxAdresse" Header="Adresse"/>
                 <TextBlock x:Name="txtErreurAdresse" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-                <DatePicker x:Name="dpDateNaissance" Header="Date de naissance"/>
+                <CalendarDatePicker x:Name="cdpDateNaissance" Header="Date de naissance"/>
                 <TextBlock x:Name="txtErreurDateNaissance" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
                 <NumberBox x:Name="nbrAge" Header="Âge" IsEnabled="False" Minimum="18"/>
                 <TextBlock x:Name="txtErreurAge" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
 
-                <Button x:Name="btnCreerAdherent" Content="Créer" Click="btnCreerAdherent_Click" HorizontalAlignment="Right"/>
+                <Button x:Name="btnCreerAdherent" Content="Créer" Click="btnCreerAdherent_Click"/>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

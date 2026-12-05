@@ -77,6 +77,49 @@ namespace Centre_loisirs.Singletons
             }
         }
 
+        //Affichage dans la page d'ajout de séance
+        public async Task<List<Activite>> getActivites()
+        {
+            List<Activite> liste = new List<Activite>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = @"
+                select a.id_activite, a.nom, c.nom as nom_categorie
+                from activites a
+                inner join categories c on a.id_categorie = c.id_categorie
+                order by c.nom, a.nom";
+
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                liste.Add(new Activite
+                {
+                    IdActivite = r.GetInt32("id_activite"),
+                    Nom = r.GetString("nom"),
+                    Categorie = r.GetString("nom_categorie")
+                });
+            }
+            return liste;
+        }
+
+        //Nb de séances
+        public async Task<int> getNbSeances(int idActivite)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "select fn_nb_seances_activite(@idActivite)";
+            commande.Parameters.AddWithValue("@idActivite", idActivite);
+
+            await con.OpenAsync();
+            var result = await commande.ExecuteScalarAsync();
+            return Convert.ToInt32(result);
+        }
+
         //Ajout
         public async Task ajouterActivite(string nom, int idCategorie, decimal coutOrganisation, decimal prixVente, string imageURL)
         {

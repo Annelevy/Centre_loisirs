@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,5 +16,8 @@ namespace Centre_loisirs
         public decimal CoutOrganisation { get; set; }
         public decimal PrixVente { get; set; }
         public string ImageUrl { get; set; }
+
+        public string NomCombobox => $"{Categorie} - {Nom}";
+        public ObservableCollection<Seance> Seances { get; set; } = new ObservableCollection<Seance>();
     }
 }

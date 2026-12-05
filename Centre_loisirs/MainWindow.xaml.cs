@@ -154,6 +154,7 @@ namespace Centre_loisirs
 
             var tbxNumero = new TextBox
             {
+                Text = "MB-1985-135",
                 Header = "Numéro d'identification",
                 PlaceholderText = "Entrez votre numéro"
             };
