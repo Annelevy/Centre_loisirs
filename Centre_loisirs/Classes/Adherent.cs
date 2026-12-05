@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Centre_loisirs
+namespace Centre_loisirs.Classes
 {
     internal class Adherent
     {
@@ -15,8 +15,10 @@ namespace Centre_loisirs
         public DateTime DateNaissance { get; set; }
         public int Age { get; set; }
 
-        public string NomComplet => $"{Prenom} {Nom}";
-        public string DateNaissanceFormatee => DateNaissance.ToString("dd/MM/yyyy");
-        public string AgeAffiche => $"{Age} ans";
+        
+        public string DateNaissanceTexte => DateNaissance.ToString("dd MMMM yyyy");
+
+        public override string ToString() => $"{NumeroIdentification} - {Prenom} {Nom}";
     }
 }
+

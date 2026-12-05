@@ -1,3 +1,4 @@
+using Centre_loisirs.Classes;
 using Centre_loisirs.Singletons;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -9,114 +10,136 @@ using Microsoft.UI.Xaml.Navigation;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
-using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-namespace Centre_loisirs
+namespace Centre_loisirs.Pages.Adherents
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class PageAdherents : Page
     {
+        
+        ObservableCollection<Adherent> listeAdherents = SingletonAdherent.getInstance().ListeAdherents;
+
         public PageAdherents()
         {
             InitializeComponent();
-            afficherControlesAdmin();
-            cacherControlesAdmin();
-            gvAdherents.ItemsSource = SingletonAdherent.getInstance().ListeAdherents;
-            charger();
         }
 
-        private async Task charger()
+       
+        protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
+            base.OnNavigatedTo(e);
+
             prRing.Visibility = Visibility.Visible;
             prRing.IsActive = true;
-
             try
             {
                 await SingletonAdherent.getInstance().chargerAdherents();
             }
             catch (MySqlException ex)
             {
-                //message d'erreur eventuel
+                ContentDialog dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Erreur",
+                    Content = "Impossible de charger les adhérents : " + ex.Message,
+                    CloseButtonText = "OK"
+                };
+                await dialog.ShowAsync();
             }
             finally
             {
-                prRing.Visibility = Visibility.Collapsed;
                 prRing.IsActive = false;
+                prRing.Visibility = Visibility.Collapsed;
             }
         }
 
-        private void btnExporterAdherents_Click(object sender, RoutedEventArgs e)
+        private void btnAjouter_Click(object sender, RoutedEventArgs e)
         {
-            exporterCSV();
+            // À activer quand PageAjoutAdherent existera :
+            // this.Frame.Navigate(typeof(PageAjoutAdherent));
         }
 
-        private async Task exporterCSV()
+        private void btnDetails_Click(object sender, RoutedEventArgs e)
         {
-            var picker = new Windows.Storage.Pickers.FileSavePicker();
-
-            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
-            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
-
-            picker.SuggestedFileName = "liste_adherents";
-            picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
-
-            Windows.Storage.StorageFile monFichier = await picker.PickSaveFileAsync();
-
-            if (monFichier != null)
+            Button button = sender as Button;                   
+            Adherent adherent = button.DataContext as Adherent; 
+            if (adherent != null)
             {
-                var liste = SingletonAdherent.getInstance().ListeAdherents;
+                // À activer quand PageDetailsAdherent existera :
+                // this.Frame.Navigate(typeof(PageDetailsAdherent), adherent);
+            }
+        }
 
-                var lignes = new List<string>
-                {
-                    "NumeroIdentification;Nom;Prenom;Adresse;DateNaissance;Age"
-                };
+        private void btnModifier_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            Adherent adherent = button.DataContext as Adherent;
+            if (adherent != null)
+            {
+                // À activer quand PageModificationAdherent existera :
+                // this.Frame.Navigate(typeof(PageModificationAdherent), adherent);
+            }
+        }
 
-                foreach (var adherent in liste)
+       
+        private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            Adherent adherent = button.DataContext as Adherent;
+            if (adherent == null)
+                return;
+
+            ContentDialog dialogConfirmation = new ContentDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = "Supprimer un adhérent",
+                Content = $"Voulez-vous vraiment supprimer {adherent.Prenom} {adherent.Nom} ? " +
+                          "Ses inscriptions aux séances seront aussi supprimées.",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Close
+            };
+
+            if (await dialogConfirmation.ShowAsync() == ContentDialogResult.Primary)
+            {
+                try
                 {
-                    lignes.Add($"{adherent.NumeroIdentification};{adherent.Nom};{adherent.Prenom};{adherent.Adresse};{adherent.DateNaissance};{adherent.Age}");
+                    await SingletonAdherent.getInstance().supprimerAdherent(adherent.NumeroIdentification);
+
+                    ContentDialog dialogSucces = new ContentDialog
+                    {
+                        XamlRoot = this.XamlRoot,
+                        Title = "Suppression réussie",
+                        Content = "L'adhérent a été supprimé.",
+                        CloseButtonText = "OK"
+                    };
+                    await dialogSucces.ShowAsync();
                 }
-
-                await Windows.Storage.FileIO.WriteLinesAsync(monFichier, lignes, Windows.Storage.Streams.UnicodeEncoding.Utf8);
-            }
-        }
-
-        private void gvAdherents_ItemClick(object sender, ItemClickEventArgs e)
-        {
-            if (SessionUtilisateur.EstAdmin)
-            {
-                var adherent = e.ClickedItem as Adherent;
-                if (adherent != null)
+                catch (MySqlException ex)
                 {
-                    Frame.Navigate(typeof(PageDetailsAdherent), adherent);
+                    ContentDialog dialogErreur = new ContentDialog
+                    {
+                        XamlRoot = this.XamlRoot,
+                        Title = "Erreur",
+                        Content = "La suppression a échoué : " + ex.Message,
+                        CloseButtonText = "OK"
+                    };
+                    await dialogErreur.ShowAsync();
                 }
             }
         }
 
-        //Vsibilité des contrôles
-        private void afficherControlesAdmin()
+        // Export CSV : à faire plus tard
+        private void btnExporter_Click(object sender, RoutedEventArgs e)
         {
-            if (SessionUtilisateur.EstAdmin)
-            {
-                btnExporterAdherents.Visibility = Visibility.Visible;
-            }
-        }
-
-        private void cacherControlesAdmin()
-        {
-            if (!SessionUtilisateur.EstAdmin)
-            {
-                btnExporterAdherents.Visibility = Visibility.Collapsed;
-            }
         }
     }
 }

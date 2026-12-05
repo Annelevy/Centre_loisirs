@@ -14,57 +14,6 @@
     </Window.SystemBackdrop>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <MenuBar x:Name="menuBarPrincipal" Grid.Row="0">
-
-            <!-- Accueil / Activités (public) -->
-            <MenuBarItem x:Name="mbiActivites" Title="Activités">
-                <MenuFlyoutItem x:Name="mfiListeActivites" Text="Liste des activités" Tag="activites" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem x:Name="mfiAjoutActivite" Text="Ajouter une activité" Tag="ajoutActivite" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
-            </MenuBarItem>
-
-            <!-- Adhérents -->
-            <MenuBarItem x:Name="mbiAdherents" Title="Adhérents">
-                <MenuFlyoutItem x:Name="mfiListeAdherents" Text="Liste des adhérents" Tag="adherents" Click="gestion_clic_item_menu"/>
-                <MenuFlyoutItem x:Name="mfiAjoutAdherent" Text="Ajouter un adhérent" Tag="ajoutAdherent" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
-            </MenuBarItem>
-
-            <!-- Séances -->
-            <MenuBarItem x:Name="mbiSeances" Title="Séances" Visibility="Collapsed">
-                <MenuFlyoutItem x:Name="mfiAjoutSeance" Text="Ajouter une séance" Tag="ajoutSeance" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
-                <MenuFlyoutItem x:Name="mfiChoixSeance" Text="Choisir une séance" Tag="choixSeance" Click="gestion_clic_item_menu" Visibility="Collapsed"/>
-            </MenuBarItem>
-
-            <!-- Catégories -->
-            <MenuBarItem x:Name="mbiCategories" Title="Catégories" Visibility="Collapsed">
-                <MenuFlyoutItem x:Name="mfiGestionCategories" Text="Gestion des catégories" Tag="categories" Click="gestion_clic_item_menu"/>
-            </MenuBarItem>
-
-            <!-- Administrateurs -->
-            <MenuBarItem x:Name="mbiAdministrateurs" Title="Administrateurs" Visibility="Collapsed">
-                <MenuFlyoutItem x:Name="mfiAjoutAdmin" Text="Ajouter un administrateur" Tag="ajoutAdmin" Click="gestion_clic_item_menu"/>
-            </MenuBarItem>
-
-            <!-- Statistiques -->
-            <MenuBarItem x:Name="mbiStatistiques" Title="Statistiques" Visibility="Collapsed">
-                <MenuFlyoutItem x:Name="mfiStatistiques" Text="Voir les statistiques" Tag="statistiques" Click="gestion_clic_item_menu"/>
-            </MenuBarItem>
-
-        </MenuBar>
-
-        <!-- Barre d'info utilisateur -->
-        <StackPanel x:Name="barreInfoUtilisateur" Grid.Row="1" Orientation="Horizontal" Background="LightGray" Padding="10,5" Spacing="10">
-            <TextBlock x:Name="txtUtilisateurConnecte" Text="Aucun utilisateur connecté" VerticalAlignment="Center" FontWeight="SemiBold"/>
-            <Button x:Name="btnConnexion" Content="Connexion" Click="btnConnexion_Click" Visibility="Visible" Background="Green"/>
-            <Button x:Name="btnDeconnexion" Content="Déconnexion" Click="btnDeconnexion_Click" Visibility="Collapsed" Background="Red"/>
-        </StackPanel>
-
-        <!-- Zone de navigation -->
-        <Frame x:Name="mainFrame" Grid.Row="2"/>
+        <Frame x:Name="mainFrame" />
     </Grid>
 </Window>

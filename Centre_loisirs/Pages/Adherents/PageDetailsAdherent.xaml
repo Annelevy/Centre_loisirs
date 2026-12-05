@@ -1,48 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Page
-    x:Class="Centre_loisirs.PageDetailsAdherent"
+    x:Class="Centre_loisirs.Pages.Adherents.PageDetailsAdherent"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Centre_loisirs"
+    xmlns:local="using:Centre_loisirs.Pages.Adherents"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <ScrollViewer>
-        <StackPanel Padding="15" Spacing="15">
-            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
-                    Message="Adhérent supprimé avec succès." Margin="0,0,0,10"/>
-            <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock x:Name="txtTitre" Text="Détails de l'adhérent" FontSize="25" FontWeight="Bold"/>
-                <!-- Boutons admin -->
-                <Button x:Name="btnModifier" Content="Modifier" Click="btnModifier_Click"/>
-                <Button x:Name="btnSupprimer" Content="Supprimer" Foreground="Red" Click="btnSupprimer_Click"/>
-            </StackPanel>
+    <Grid>
+        
 
-            <StackPanel Spacing="5">
-                <TextBlock x:Name="txtNumero" FontSize="18" FontWeight="SemiBold"/>
-                <TextBlock x:Name="txtNomComplet" FontSize="16"/>
-                <TextBlock x:Name="txtAdresse"/>
-                <TextBlock x:Name="txtDateNaissance"/>
-                <TextBlock x:Name="txtAge"/>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="Activités" FontSize="18" FontWeight="SemiBold"/>
-                <TextBlock x:Name="txtNbParticipations" FontSize="16" Foreground="Gray"/>
-            </StackPanel>
-            <GridView x:Name="gvActivitesParticipees">
-                <GridView.ItemTemplate>
-                    <DataTemplate x:DataType="local:Activite">
-                        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5">
-                            <StackPanel Width="180">
-                                <TextBlock x:Name="txtNomActivite" Text="{x:Bind Nom}" FontWeight="Bold"/>
-                                <TextBlock x:Name="txtCategorie" Text="{x:Bind Categorie}" Foreground="Gray"/>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </GridView.ItemTemplate>
-            </GridView>
-        </StackPanel>
-    </ScrollViewer>
+    </Grid>
 </Page>

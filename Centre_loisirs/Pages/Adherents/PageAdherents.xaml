@@ -1,42 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Page
-    x:Class="Centre_loisirs.PageAdherents"
+    x:Class="Centre_loisirs.Pages.Adherents.PageAdherents"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Centre_loisirs"
+    xmlns:local="using:Centre_loisirs.Pages.Adherents"
+    xmlns:classes="using:Centre_loisirs.Classes"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <ScrollViewer>
-        <StackPanel Padding="15">
-            <StackPanel Orientation="Horizontal" Spacing="10" Padding="15">
-                <TextBlock x:Name="txtTitre" Text="Liste des adhérents" FontSize="25" FontWeight="Bold"/>
-                <ProgressRing x:Name="prRing" Width="40" Height="40" IsActive="False" Visibility="Collapsed" Margin="0,10,0,0"/>
-                <!-- Contrôles admin -->
-                <Button x:Name="btnExporterAdherents" Content="Exporter CSV" Click="btnExporterAdherents_Click" Visibility="Collapsed"/>
+    <Grid Padding="32,24" RowSpacing="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- En-tête : titre + boutons d'action -->
+        <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Spacing="2">
+                <TextBlock Text="Adhérents" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                <TextBlock Text="Gérez les membres du centre de loisirs"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
 
-            <GridView x:Name="gvAdherents" Margin="0,20,0,0" IsItemClickEnabled="True" ItemClick="gvAdherents_ItemClick">
-                <GridView.ItemTemplate>
-                    <DataTemplate x:DataType="local:Adherent">
-                        <Grid Background="White" ColumnSpacing="5" RowSpacing="5" Padding="10" Margin="10" BorderBrush="#E0E0E0" BorderThickness="1">
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <ProgressRing x:Name="prRing" Width="28" Height="28" IsActive="False" Visibility="Collapsed" />
+                <Button x:Name="btnExporter" Click="btnExporter_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE74E;" FontSize="16" />
+                        <TextBlock Text="Exporter en CSV" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnAjouter" Click="btnAjouter_Click" Style="{StaticResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="16" />
+                        <TextBlock Text="Ajouter un adhérent" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Titres des colonnes -->
+        <Grid Grid.Row="1" Padding="68,0,16,0" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="150" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Adhérent" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Grid.Column="1" Text="Date de naissance" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Grid.Column="2" Text="Âge" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Grid.Column="3" Text="Actions" Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Right" />
+        </Grid>
+
+        <!-- Liste des adhérents sous forme de cartes -->
+        <ListView x:Name="lvAdherents" Grid.Row="2" ItemsSource="{x:Bind listeAdherents}" SelectionMode="None" IsItemClickEnabled="False">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="classes:Adherent">
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1" CornerRadius="8" Padding="16,12">
+                        <Grid ColumnSpacing="16">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="250"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="36" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="150" />
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock x:Name="txtNomComplet" Text="{x:Bind NomComplet}" FontSize="18" FontWeight="Bold" Margin="0,0,5,0"/>
+                            <!-- Pastille avec icône -->
+                            <Border Width="36" Height="36" CornerRadius="18"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}">
+                                <FontIcon Glyph="&#xE77B;" FontSize="16"
+                                          Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            </Border>
+
+                            <!-- Nom + numéro -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="{x:Bind Prenom}" FontWeight="SemiBold" FontSize="16" />
+                                    <TextBlock Text="{x:Bind Nom}" FontWeight="SemiBold" FontSize="16" />
                                 </StackPanel>
-                                <TextBlock x:Name="txtNumero" Text="{x:Bind NumeroIdentification}" Foreground="Gray" Margin="0,5,0,0"/>
-                                <TextBlock x:Name="txtAgeAffiche" Text="{x:Bind AgeAffiche}" Foreground="Gray"/>
+                                <TextBlock Text="{x:Bind NumeroIdentification}" Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                       Text="{x:Bind DateNaissanceTexte}" />
+
+                            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind Age}" />
+                                <TextBlock Text="ans" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+
+                            <!-- Actions sur la ligne -->
+                            <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="2"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button x:Name="btnDetails" Click="btnDetails_Click"
+                                        Background="Transparent" BorderThickness="0"
+                                        ToolTipService.ToolTip="Voir les détails">
+                                    <FontIcon Glyph="&#xE7B3;" FontSize="16" />
+                                </Button>
+                                <Button x:Name="btnModifier" Click="btnModifier_Click"
+                                        Background="Transparent" BorderThickness="0"
+                                        ToolTipService.ToolTip="Modifier">
+                                    <FontIcon Glyph="&#xE70F;" FontSize="16" />
+                                </Button>
+                                <Button x:Name="btnSupprimer" Click="btnSupprimer_Click"
+                                        Background="Transparent" BorderThickness="0"
+                                        ToolTipService.ToolTip="Supprimer">
+                                    <FontIcon Glyph="&#xE74D;" FontSize="16" Foreground="#C42B1C" />
+                                </Button>
                             </StackPanel>
                         </Grid>
-                    </DataTemplate>
-                </GridView.ItemTemplate>
-            </GridView>
-        </StackPanel>
-    </ScrollViewer>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
 </Page>

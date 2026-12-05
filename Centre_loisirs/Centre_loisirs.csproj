@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
@@ -14,7 +14,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Pages\Categories\PageAjoutCategorie.xaml" />
+    <None Remove="Pages\Adherents\PageAdherents.xaml" />
+    <None Remove="Pages\Adherents\PageAjoutAdherent.xaml" />
+    <None Remove="Pages\Adherents\PageDetailsAdherent.xaml" />
+    <None Remove="Pages\Adherents\PageModificationAdherent.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -45,12 +48,22 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Pages\Activites\" />
-    <Folder Include="Pages\Adherents\" />
-    <Folder Include="Pages\Seances\" />
+    <Page Update="Pages\Adherents\PageAdherents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Pages\Categories\PageAjoutCategorie.xaml">
+    <Page Update="Pages\Adherents\PageDetailsAdherent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Adherents\PageModificationAdherent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Adherents\PageAjoutAdherent.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
