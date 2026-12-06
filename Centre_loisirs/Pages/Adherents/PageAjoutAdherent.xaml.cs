@@ -146,7 +146,7 @@ namespace Centre_loisirs.Pages.Adherents
                 };
                 await dialogSucces.ShowAsync();
 
-                // Retour à la liste
+               
                 if (this.Frame.CanGoBack)
                     this.Frame.GoBack();
             }
