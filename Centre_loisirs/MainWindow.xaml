@@ -13,7 +13,90 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid>
-        <Frame x:Name="mainFrame" />
-    </Grid>
+    <NavigationView x:Name="navView"
+                    PaneDisplayMode="Left"
+                    PaneTitle="CENTRE DE LOISIRS"
+                    IsSettingsVisible="False"
+                    IsBackButtonVisible="Visible"
+                    IsBackEnabled="False"
+                    BackRequested="navView_BackRequested"
+                    ItemInvoked="navView_ItemInvoked">
+
+        <!-- Menu principal : chaque item a un Tag pour être reconnu dans le code -->
+        <NavigationView.MenuItems>
+            <NavigationViewItem x:Name="iAccueil" Content="Activités" Tag="accueil">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE80F;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItemSeparator />
+            <NavigationViewItemHeader x:Name="hdrAdmin" Content="Administration" Visibility="Collapsed" />
+
+            <NavigationViewItem x:Name="iAdministrateurs" Content="Administrateurs" Tag="administrateurs" Visibility="Collapsed">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE192;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem x:Name="iAdherents" Content="Adhérents" Tag="adherents" Visibility="Collapsed">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE716;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem x:Name="iGestionActivites" Content="Gestion des activités" Tag="gestionActivites" Visibility="Collapsed">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE787;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem x:Name="iCategories" Content="Catégories" Tag="categories" Visibility="Collapsed">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE8EC;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem x:Name="iStatistiques" Content="Statistiques" Tag="statistiques" Visibility="Collapsed">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE8EF;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+        </NavigationView.MenuItems>
+
+        <!-- Bas du menu : connexion / déconnexion -->
+        <NavigationView.FooterMenuItems>
+            <NavigationViewItem x:Name="iConnexionAdherent" Content="Connexion adhérent" Tag="connexionAdherent">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE77B;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem x:Name="iConnexionAdmin" Content="Connexion administrateur" Tag="connexionAdmin">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE72E;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem x:Name="iDeconnexion" Content="Déconnexion" Tag="deconnexion" Visibility="Collapsed">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE7E8;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+        </NavigationView.FooterMenuItems>
+
+        <!-- Contenu : bandeau de l'utilisateur connecté + Frame qui affiche les pages -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Padding="24,10"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                    <FontIcon Glyph="&#xE77B;" FontSize="16" />
+                    <TextBlock x:Name="tblUtilisateur" Text="Visiteur (non connecté)" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <Frame x:Name="mainFrame" Grid.Row="1" Navigated="mainFrame_Navigated" />
+        </Grid>
+    </NavigationView>
 </Window>

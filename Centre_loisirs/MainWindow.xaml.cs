@@ -1,5 +1,7 @@
-using Centre_loisirs.Singletons;
+using Centre_loisirs.Classes;
 using Centre_loisirs.Pages.Adherents;
+using Centre_loisirs.Singletons;
+using Centre_loisirs.Utilitaires;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -23,16 +25,359 @@ using Windows.Foundation.Collections;
 
 namespace Centre_loisirs
 {
-    /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
-    /// </summary>
+   
     public sealed partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
-            mainFrame.Navigate(typeof(PageAdherents));
+            GestionFenetre.FenetrePrincipale = this;
+            mettreAJourMenu();
+            afficherAccueil();
 
+        }
+
+        private async void navView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
+        {
+            if (args.InvokedItemContainer is NavigationViewItem item)
+            {
+                switch (item.Tag)
+                {
+                    case "accueil":
+                        afficherAccueil();
+                        break;
+
+                    case "connexionAdherent":
+                        sender.SelectedItem = null; 
+                        await connecterAdherent();
+                        break;
+
+                    case "connexionAdmin":
+                        sender.SelectedItem = null;
+                        await connecterAdministrateur();
+                        break;
+
+                    case "deconnexion":
+                        sender.SelectedItem = null;
+                        await deconnecter();
+                        break;
+
+                   
+                    case "administrateurs":
+                    case "adherents":
+                    case "gestionActivites":
+                    case "categories":
+                    case "statistiques":
+                        if (!SessionUtilisateur.EstAdministrateur)
+                        {
+                            await afficherMessage("Accès refusé", "Cette page est réservée à l'administrateur.");
+                            break;
+                        }
+                        allerVersPageAdministrateur(item.Tag.ToString());
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void allerVersPageAdministrateur(string tag)
+        {
+            switch (tag)
+            {
+                case "adherents":
+                    if (mainFrame.CurrentSourcePageType != typeof(PageAdherents))
+                        mainFrame.Navigate(typeof(PageAdherents));
+                    break;
+
+                // À activer quand les pages existeront (ajoute le using de leur namespace en haut) :
+                // case "administrateurs":
+                //     if (mainFrame.CurrentSourcePageType != typeof(PageAjoutAdministrateur))
+                //         mainFrame.Navigate(typeof(PageAjoutAdministrateur));
+                //     break;
+                // case "gestionActivites":  -> PageActivites      (partie B)
+                // case "categories":        -> PageCategories     (partie B)
+                // case "statistiques":      -> PageStatistiques   (partie B)
+
+                default:
+                    break;
+            }
+        }
+
+        
+        private void afficherAccueil()
+        {
+            mainFrame.BackStack.Clear(); 
+
+            // À activer quand PageAccueil existera, puis supprimer la ligne "mainFrame.Content = null;" :
+            // mainFrame.Navigate(typeof(PageAccueil));
+            mainFrame.Content = null;
+        }
+
+        private void navView_BackRequested(NavigationView sender, NavigationViewBackRequestedEventArgs args)
+        {
+            if (mainFrame.CanGoBack)
+                mainFrame.GoBack();
+        }
+
+        
+        private void mainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            navView.IsBackEnabled = mainFrame.CanGoBack;
+        }
+
+        
+        private void mettreAJourMenu()
+        {
+            bool connecte = SessionUtilisateur.EstConnecte;
+            Visibility visibiliteAdmin = SessionUtilisateur.EstAdministrateur ? Visibility.Visible : Visibility.Collapsed;
+
+            iConnexionAdherent.Visibility = connecte ? Visibility.Collapsed : Visibility.Visible;
+            iConnexionAdmin.Visibility = connecte ? Visibility.Collapsed : Visibility.Visible;
+            iDeconnexion.Visibility = connecte ? Visibility.Visible : Visibility.Collapsed;
+
+            hdrAdmin.Visibility = visibiliteAdmin;
+            iAdministrateurs.Visibility = visibiliteAdmin;
+            iAdherents.Visibility = visibiliteAdmin;
+            iGestionActivites.Visibility = visibiliteAdmin;
+            iCategories.Visibility = visibiliteAdmin;
+            iStatistiques.Visibility = visibiliteAdmin;
+
+            tblUtilisateur.Text = SessionUtilisateur.Description;
+        }
+
+        private async Task afficherMessage(string titre, string message)
+        {
+            ContentDialog dialog = new ContentDialog
+            {
+                XamlRoot = navView.XamlRoot, 
+                Title = titre,
+                Content = message,
+                CloseButtonText = "OK"
+            };
+            await dialog.ShowAsync();
+        }
+
+       
+        private TextBlock creerTexteErreur()
+        {
+            return new TextBlock
+            {
+                Foreground = new SolidColorBrush(Microsoft.UI.Colors.Red),
+                TextWrapping = TextWrapping.Wrap,
+                Visibility = Visibility.Collapsed
+            };
+        }
+
+       
+        private async Task connecterAdministrateur()
+        {
+            if (SessionUtilisateur.EstConnecte)
+            {
+                await afficherMessage("Connexion impossible",
+                    "Un utilisateur est déjà connecté. Veuillez d'abord vous déconnecter.");
+                return;
+            }
+
+            TextBox tbxNomUtilisateur = new TextBox { Header = "Nom d'utilisateur" };
+            TextBlock tblErreurNom = creerTexteErreur();
+            PasswordBox pwdMotDePasse = new PasswordBox { Header = "Mot de passe" };
+            TextBlock tblErreurMotDePasse = creerTexteErreur();
+            TextBlock tblErreurConnexion = creerTexteErreur();
+
+            StackPanel contenu = new StackPanel { Spacing = 6, Width = 320 };
+            contenu.Children.Add(tbxNomUtilisateur);
+            contenu.Children.Add(tblErreurNom);
+            contenu.Children.Add(pwdMotDePasse);
+            contenu.Children.Add(tblErreurMotDePasse);
+            contenu.Children.Add(tblErreurConnexion);
+
+            bool connexionReussie = false;
+
+            ContentDialog dialog = new ContentDialog
+            {
+                XamlRoot = navView.XamlRoot,
+                Title = "Connexion administrateur",
+                Content = contenu,
+                PrimaryButtonText = "Se connecter",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Primary
+            };
+
+           
+            dialog.PrimaryButtonClick += async (s, args) =>
+            {
+                var deferral = args.GetDeferral();
+
+                tblErreurNom.Visibility = Visibility.Collapsed;
+                tblErreurMotDePasse.Visibility = Visibility.Collapsed;
+                tblErreurConnexion.Visibility = Visibility.Collapsed;
+
+                bool valide = true;
+
+                if (string.IsNullOrWhiteSpace(tbxNomUtilisateur.Text))
+                {
+                    tblErreurNom.Text = "Le nom d'utilisateur est obligatoire.";
+                    tblErreurNom.Visibility = Visibility.Visible;
+                    valide = false;
+                }
+                if (string.IsNullOrWhiteSpace(pwdMotDePasse.Password))
+                {
+                    tblErreurMotDePasse.Text = "Le mot de passe est obligatoire.";
+                    tblErreurMotDePasse.Visibility = Visibility.Visible;
+                    valide = false;
+                }
+
+                if (valide)
+                {
+                    try
+                    {
+                        bool identifiantsCorrects = await SingletonAdministrateur.getInstance()
+                            .verifierAdministrateur(tbxNomUtilisateur.Text.Trim(), pwdMotDePasse.Password);
+
+                        if (identifiantsCorrects)
+                        {
+                            SessionUtilisateur.ConnecterAdministrateur(tbxNomUtilisateur.Text.Trim());
+                            connexionReussie = true;
+                        }
+                        else
+                        {
+                            tblErreurConnexion.Text = "Les informations entrées ne correspondent pas.";
+                            tblErreurConnexion.Visibility = Visibility.Visible;
+                            valide = false;
+                        }
+                    }
+                    catch (MySqlException ex)
+                    {
+                        tblErreurConnexion.Text = "Erreur de base de données : " + ex.Message;
+                        tblErreurConnexion.Visibility = Visibility.Visible;
+                        valide = false;
+                    }
+                }
+
+                args.Cancel = !valide;
+                deferral.Complete();
+            };
+
+            await dialog.ShowAsync();
+
+            if (connexionReussie)
+            {
+                mettreAJourMenu();
+                afficherAccueil();
+            }
+        }
+
+        
+        private async Task connecterAdherent()
+        {
+            if (SessionUtilisateur.EstConnecte)
+            {
+                await afficherMessage("Connexion impossible",
+                    "Un utilisateur est déjà connecté. Veuillez d'abord vous déconnecter.");
+                return;
+            }
+
+            TextBox tbxNumero = new TextBox
+            {
+                Header = "Numéro d'identification",
+                PlaceholderText = "Ex : JT-1995-437"
+            };
+            TextBlock tblErreurNumero = creerTexteErreur();
+            TextBlock tblErreurConnexion = creerTexteErreur();
+
+            StackPanel contenu = new StackPanel { Spacing = 6, Width = 320 };
+            contenu.Children.Add(tbxNumero);
+            contenu.Children.Add(tblErreurNumero);
+            contenu.Children.Add(tblErreurConnexion);
+
+            bool connexionReussie = false;
+
+            ContentDialog dialog = new ContentDialog
+            {
+                XamlRoot = navView.XamlRoot,
+                Title = "Connexion adhérent",
+                Content = contenu,
+                PrimaryButtonText = "Se connecter",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Primary
+            };
+
+            dialog.PrimaryButtonClick += async (s, args) =>
+            {
+                var deferral = args.GetDeferral();
+
+                tblErreurNumero.Visibility = Visibility.Collapsed;
+                tblErreurConnexion.Visibility = Visibility.Collapsed;
+
+                bool valide = true;
+
+                if (string.IsNullOrWhiteSpace(tbxNumero.Text))
+                {
+                    tblErreurNumero.Text = "Le numéro d'identification est obligatoire.";
+                    tblErreurNumero.Visibility = Visibility.Visible;
+                    valide = false;
+                }
+
+                if (valide)
+                {
+                    try
+                    {
+                        Adherent adherent = await SingletonAdherent.getInstance().trouverAdherent(tbxNumero.Text.Trim());
+
+                        if (adherent != null)
+                        {
+                            SessionUtilisateur.ConnecterAdherent(adherent);
+                            connexionReussie = true;
+                        }
+                        else
+                        {
+                            tblErreurConnexion.Text = "Aucun adhérent ne correspond à ce numéro.";
+                            tblErreurConnexion.Visibility = Visibility.Visible;
+                            valide = false;
+                        }
+                    }
+                    catch (MySqlException ex)
+                    {
+                        tblErreurConnexion.Text = "Erreur de base de données : " + ex.Message;
+                        tblErreurConnexion.Visibility = Visibility.Visible;
+                        valide = false;
+                    }
+                }
+
+                args.Cancel = !valide;
+                deferral.Complete();
+            };
+
+            await dialog.ShowAsync();
+
+            if (connexionReussie)
+            {
+                mettreAJourMenu();
+                afficherAccueil();
+            }
+        }
+
+       
+        private async Task deconnecter()
+        {
+            ContentDialog dialog = new ContentDialog
+            {
+                XamlRoot = navView.XamlRoot,
+                Title = "Déconnexion",
+                Content = "Voulez-vous vraiment vous déconnecter ?",
+                PrimaryButtonText = "Se déconnecter",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Close
+            };
+
+            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            {
+                SessionUtilisateur.Deconnecter();
+                mettreAJourMenu();
+                afficherAccueil();
+            }
         }
     }    
 }
