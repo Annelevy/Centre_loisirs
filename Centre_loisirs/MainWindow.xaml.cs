@@ -28,6 +28,7 @@ namespace Centre_loisirs
    
     public sealed partial class MainWindow : Window
     {
+        bool dialogueOuvert = false;
         public MainWindow()
         {
             InitializeComponent();
@@ -39,6 +40,9 @@ namespace Centre_loisirs
 
         private async void navView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
         {
+            if (dialogueOuvert)
+                return;
+
             if (args.InvokedItemContainer is NavigationViewItem item)
             {
                 switch (item.Tag)
@@ -48,21 +52,27 @@ namespace Centre_loisirs
                         break;
 
                     case "connexionAdherent":
+                        dialogueOuvert = true;
+                        try { await connecterAdherent(); }
+                        finally { dialogueOuvert = false; }
                         sender.SelectedItem = null; 
-                        await connecterAdherent();
                         break;
 
                     case "connexionAdmin":
+                        dialogueOuvert = true;
+                        try { await connecterAdministrateur(); }
+                        finally { dialogueOuvert = false; }
                         sender.SelectedItem = null;
-                        await connecterAdministrateur();
                         break;
 
                     case "deconnexion":
+                        dialogueOuvert = true;
+                        try { await deconnecter(); }
+                        finally { dialogueOuvert = false; }
                         sender.SelectedItem = null;
-                        await deconnecter();
                         break;
 
-                   
+                    
                     case "administrateurs":
                     case "adherents":
                     case "gestionActivites":
@@ -70,7 +80,9 @@ namespace Centre_loisirs
                     case "statistiques":
                         if (!SessionUtilisateur.EstAdministrateur)
                         {
-                            await afficherMessage("Accès refusé", "Cette page est réservée à l'administrateur.");
+                            dialogueOuvert = true;
+                            try { await afficherMessage("Accès refusé", "Cette page est réservée à l'administrateur."); }
+                            finally { dialogueOuvert = false; }
                             break;
                         }
                         allerVersPageAdministrateur(item.Tag.ToString());
@@ -87,7 +99,7 @@ namespace Centre_loisirs
             switch (tag)
             {
                 case "adherents":
-                    if (mainFrame.CurrentSourcePageType != typeof(PageAdherents))
+                    if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageAdherents))
                         mainFrame.Navigate(typeof(PageAdherents));
                     break;
 

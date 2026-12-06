@@ -63,8 +63,8 @@ namespace Centre_loisirs.Pages.Adherents
 
         private void btnAjouter_Click(object sender, RoutedEventArgs e)
         {
-            // À activer quand PageAjoutAdherent existera :
-            // this.Frame.Navigate(typeof(PageAjoutAdherent));
+            
+            this.Frame.Navigate(typeof(PageAjoutAdherent));
         }
 
         private void btnDetails_Click(object sender, RoutedEventArgs e)
