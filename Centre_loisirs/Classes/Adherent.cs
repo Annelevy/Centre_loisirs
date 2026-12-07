@@ -19,6 +19,7 @@ namespace Centre_loisirs.Classes
         public string DateNaissanceTexte => DateNaissance.ToString("dd MMMM yyyy");
 
         public override string ToString() => $"{NumeroIdentification} - {Prenom} {Nom}";
+        public string NomComplet => $"{Prenom} {Nom}";
     }
 }
 

@@ -1,5 +1,8 @@
 using Centre_loisirs.Classes;
+using Centre_loisirs.Pages;
+using Centre_loisirs.Pages.Activites;
 using Centre_loisirs.Pages.Adherents;
+using Centre_loisirs.Pages.Categories;
 using Centre_loisirs.Singletons;
 using Centre_loisirs.Utilitaires;
 using Microsoft.UI;
@@ -108,9 +111,21 @@ namespace Centre_loisirs
                 //     if (mainFrame.CurrentSourcePageType != typeof(PageAjoutAdministrateur))
                 //         mainFrame.Navigate(typeof(PageAjoutAdministrateur));
                 //     break;
-                // case "gestionActivites":  -> PageActivites      (partie B)
-                // case "categories":        -> PageCategories     (partie B)
-                // case "statistiques":      -> PageStatistiques   (partie B)
+
+                case "gestionActivites":
+                    if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageActivites))
+                        mainFrame.Navigate(typeof(PageActivites));
+                    break;
+
+                case "categories":
+                    if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageCategories))
+                        mainFrame.Navigate(typeof(PageCategories));
+                    break;
+
+                case "statistiques":
+                    if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageStatistiques))
+                        mainFrame.Navigate(typeof(PageStatistiques));
+                    break;
 
                 default:
                     break;
@@ -121,10 +136,7 @@ namespace Centre_loisirs
         private void afficherAccueil()
         {
             mainFrame.BackStack.Clear(); 
-
-            // À activer quand PageAccueil existera, puis supprimer la ligne "mainFrame.Content = null;" :
-            // mainFrame.Navigate(typeof(PageAccueil));
-            mainFrame.Content = null;
+            mainFrame.Navigate(typeof(PageAccueil));
         }
 
         private void navView_BackRequested(NavigationView sender, NavigationViewBackRequestedEventArgs args)
@@ -197,6 +209,10 @@ namespace Centre_loisirs
             PasswordBox pwdMotDePasse = new PasswordBox { Header = "Mot de passe" };
             TextBlock tblErreurMotDePasse = creerTexteErreur();
             TextBlock tblErreurConnexion = creerTexteErreur();
+
+            //temporaire
+            tbxNomUtilisateur.Text = "admin";
+            pwdMotDePasse.Password = "1234";
 
             StackPanel contenu = new StackPanel { Spacing = 6, Width = 320 };
             contenu.Children.Add(tbxNomUtilisateur);
@@ -294,7 +310,9 @@ namespace Centre_loisirs
             TextBox tbxNumero = new TextBox
             {
                 Header = "Numéro d'identification",
-                PlaceholderText = "Ex : JT-1995-437"
+                PlaceholderText = "Ex : JT-1995-437",
+                //temporaire
+                Text = "AT-1995-136"
             };
             TextBlock tblErreurNumero = creerTexteErreur();
             TextBlock tblErreurConnexion = creerTexteErreur();
