@@ -19,16 +19,34 @@
 
             <TextBlock x:Name="txtTitre" Text="Détails de la séance" FontSize="25" FontWeight="Bold"/>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
-                <Button x:Name="btnModifier" Click="btnModifier_Click">
+                <!-- Contrôles admin -->
+                <Button x:Name="btnModifier" Click="btnModifier_Click" Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <SymbolIcon Symbol="Edit"/>
                         <TextBlock Text="Modifier"/>
                     </StackPanel>
                 </Button>
-                <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Foreground="Red">
+                <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Foreground="Red" Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <SymbolIcon Symbol="Delete"/>
                         <TextBlock Text="Supprimer"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- Contrôles adhérent -->
+                <NumberBox x:Name="nbrNote" Header="Note (1-5)" Minimum="1" Maximum="5" 
+                            SpinButtonPlacementMode="Inline" Visibility="Collapsed"/>
+                <Button x:Name="btnNoter" Content="Noter" VerticalAlignment="Bottom" Click="btnNoter_Click" Visibility="Collapsed"/>
+                <Button x:Name="btnInscrire" Click="btnInscrire_Click" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xECC8;"/>
+                        <TextBlock Text="S'inscrire"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnDesinscrire" Click="btnDesinscrire_Click" Foreground="Red" Visibility="Collapsed" VerticalAlignment="Bottom">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xECC9;"/>
+                        <TextBlock Text="Se désinscrire"/>
                     </StackPanel>
                 </Button>
             </StackPanel>

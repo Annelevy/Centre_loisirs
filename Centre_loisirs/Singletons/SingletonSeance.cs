@@ -212,16 +212,29 @@ namespace Centre_loisirs.Singletons
             commande.Parameters.AddWithValue("@numero", numeroIdentification);
             commande.Parameters.AddWithValue("@idSeance", idSeance);
 
-            try
-            {
-                await con.OpenAsync();
-                await commande.ExecuteNonQueryAsync();
-                return true;
-            }
-            catch (MySqlException ex)
-            {
-                throw;
-            }
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+            return true;
+        }
+
+        public async Task<bool> noterSeance(string numeroIdentification, int idSeance, int note)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "select id_activite from seances where id_seance = @id";
+            commande.Parameters.AddWithValue("@id", idSeance);
+            await con.OpenAsync();
+            int idActivite = Convert.ToInt32(await commande.ExecuteScalarAsync());
+
+            commande.Parameters.Clear();
+            commande.CommandText = "call sp_noter_activite(@numero, @idActivite, @note)";
+            commande.Parameters.AddWithValue("@numero", numeroIdentification);
+            commande.Parameters.AddWithValue("@idActivite", idActivite);
+            commande.Parameters.AddWithValue("@note", note);
+
+            int i = await commande.ExecuteNonQueryAsync();
+            return i > 0;
         }
 
         public async Task<bool> estInscritASeance(string numero, int idSeance)
@@ -292,7 +305,7 @@ namespace Centre_loisirs.Singletons
             commande.Connection = con;
 
             //S'assurer que le nb de places max est cohérent
-            commande.CommandText = "CALL sp_modifier_places_seance(@idSeance, @placesMax)";
+            commande.CommandText = "call sp_modifier_places_seance(@idSeance, @placesMax)";
             commande.Parameters.AddWithValue("@idSeance", idSeance);
             commande.Parameters.AddWithValue("@placesMax", placesMax);
 

@@ -81,7 +81,7 @@ namespace Centre_loisirs.Pages.Activites
             foreach (var s in pleines) listeSeancesPleines.Add(s);
 
             int nb = disponibles.Count + pleines.Count;
-            txtNbSeances.Text = $"({nb} séance(s))";
+            txtNbSeances.Text = $"({nb})";
         }
 
         private void gvSeancesDisponibles_ItemClick(object sender, ItemClickEventArgs e)

@@ -129,7 +129,7 @@ namespace Centre_loisirs.Singletons
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
             commande.CommandText = @"
-                update activites (nom, id_categorie, cout_organisation, prix_vente, image_url) 
+                insert into activites (nom, id_categorie, cout_organisation, prix_vente, image_url) 
                 values (@nom, @idCategorie, @coutOrganisation, @prixVente, @imageURL);";
             commande.Parameters.AddWithValue("@nom", nom);
             commande.Parameters.AddWithValue("@idCategorie", idCategorie);
