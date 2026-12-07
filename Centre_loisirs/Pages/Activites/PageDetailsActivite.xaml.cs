@@ -1,4 +1,5 @@
 using Centre_loisirs.Classes;
+using Centre_loisirs.Pages.Adherents;
 using Centre_loisirs.Pages.Seances;
 using Centre_loisirs.Singletons;
 using Centre_loisirs.Utilitaires;
@@ -138,6 +139,7 @@ namespace Centre_loisirs.Pages.Activites
             {
                 btnModifier.Visibility = Visibility.Visible;
                 btnSupprimer.Visibility = Visibility.Visible;
+                btnAjouterSeance.Visibility = Visibility.Visible;
             }
         }
 
@@ -147,7 +149,13 @@ namespace Centre_loisirs.Pages.Activites
             {
                 btnModifier.Visibility = Visibility.Collapsed;
                 btnSupprimer.Visibility = Visibility.Collapsed;
+                btnAjouterSeance.Visibility = Visibility.Collapsed;
             }
+        }
+
+        private void btnAjouterSeance_Click(object sender, RoutedEventArgs e)
+        {
+            this.Frame.Navigate(typeof(PageAjoutSeance), activiteCourante);
         }
     }
 }
