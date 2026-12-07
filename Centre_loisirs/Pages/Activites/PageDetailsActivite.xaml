@@ -9,71 +9,182 @@
     mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel Padding="15" Spacing="15">
-            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
-                 Message="Activité supprimée avec succès." Margin="0,0,0,10"/>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="auto"/>
-                </Grid.ColumnDefinitions>
 
-                <TextBlock x:Name="txtTitre" Text="Détails de l'activité" FontSize="25" FontWeight="Bold"/>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
-                    <Button x:Name="btnModifier" Click="btnModifier_Click">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <SymbolIcon Symbol="Edit"/>
-                            <TextBlock Text="Modifier"/>
+        <ScrollViewer>
+            <StackPanel Padding="24" Spacing="20">
+                <InfoBar x:Name="infoBarSucces" 
+                 IsOpen="False" 
+                 Severity="Success" 
+                 Title="Succès" 
+                 Message="Activité supprimée avec succès."/>
+
+                <!-- Header -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Spacing="4" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtTitre" 
+                           Text="Détails de l'activité" 
+                           FontSize="28" 
+                           FontWeight="SemiBold"/>
+                        <TextBlock Text="Informations et séances" 
+                           Opacity="0.7" 
+                           FontSize="14"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" 
+                        Orientation="Horizontal" 
+                        Spacing="12" 
+                        VerticalAlignment="Center">
+                        <Button x:Name="btnModifier" 
+                        Click="btnModifier_Click"
+                        Padding="12,8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <SymbolIcon Symbol="Edit"/>
+                                <TextBlock Text="Modifier"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnSupprimer" 
+                        Click="btnSupprimer_Click" 
+                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                        Padding="12,8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <SymbolIcon Symbol="Delete"/>
+                                <TextBlock Text="Supprimer"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Infos activité -->
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+                    <Border.Shadow>
+                        <ThemeShadow />
+                    </Border.Shadow>
+
+                    <StackPanel Spacing="12">
+                        <Border Height="420" CornerRadius="8" HorizontalAlignment="Left">
+                            <Image x:Name="imgActivite" Stretch="UniformToFill"/>
+                        </Border>
+
+                        <TextBlock x:Name="txtNom" 
+                           FontSize="24" 
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"/>
+
+                        <Border Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}"
+                        CornerRadius="6"
+                        Padding="10,4"
+                        HorizontalAlignment="Left">
+                            <TextBlock x:Name="txtCategorie" 
+                               FontWeight="SemiBold"
+                               Foreground="{ThemeResource SystemFillColorAttentionBrush}"/>
+                        </Border>
+
+                        <StackPanel Spacing="4" Margin="0,8,0,0">
+                            <TextBlock x:Name="txtCoutOrganisation" FontSize="15"/>
+                            <TextBlock x:Name="txtPrixVente" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Séances -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <TextBlock Text="Séances" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="txtNbSeances" FontSize="16" Opacity="0.7"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="1" 
+                    x:Name="btnAjouterSeance" 
+                    Click="btnAjouterSeance_Click" 
+                    Style="{StaticResource AccentButtonStyle}" 
+                    Visibility="Collapsed"
+                    Padding="12,8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <SymbolIcon Symbol="Add"/>
+                            <TextBlock Text="Ajouter une séance"/>
                         </StackPanel>
                     </Button>
-                    <Button x:Name="btnSupprimer" Click="btnSupprimer_Click" Foreground="Red">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <SymbolIcon Symbol="Delete"/>
-                            <TextBlock Text="Supprimer"/>
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-            </Grid>
+                </Grid>
 
-            <StackPanel Spacing="5">
-                <Image x:Name="imgActivite" Height="200" HorizontalAlignment="Left"/>
-                <TextBlock x:Name="txtNom" FontSize="20" FontWeight="Bold"/>
-                <TextBlock x:Name="txtCategorie"/>
-                <TextBlock x:Name="txtCoutOrganisation"/>
-                <TextBlock x:Name="txtPrixVente"/>
+                <TextBlock Text="Disponibles" FontSize="16" FontWeight="SemiBold"/>
+                <GridView x:Name="gvSeancesDisponibles" 
+                  IsItemClickEnabled="True" 
+                  ItemClick="gvSeancesDisponibles_ItemClick"
+                  SelectionMode="None">
+                    <GridView.ItemContainerStyle>
+                        <Style TargetType="GridViewItem">
+                            <Setter Property="Margin" Value="0,0,12,12"/>
+                        </Style>
+                    </GridView.ItemContainerStyle>
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="local:Seance">
+                            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="14"
+                            Width="220">
+                                <Border.Shadow>
+                                    <ThemeShadow />
+                                </Border.Shadow>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{x:Bind DateHeureFormatee}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{x:Bind PlacesDisponiblesAffiche}" 
+                                       Opacity="0.7" 
+                                       FontSize="13"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+
+                <TextBlock Text="Pleines" FontSize="16" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                <GridView x:Name="gvSeancesPleines" 
+                  IsItemClickEnabled="True" 
+                  ItemClick="gvSeancesPleines_ItemClick"
+                  SelectionMode="None">
+                    <GridView.ItemContainerStyle>
+                        <Style TargetType="GridViewItem">
+                            <Setter Property="Margin" Value="0,0,12,12"/>
+                        </Style>
+                    </GridView.ItemContainerStyle>
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="local:Seance">
+                            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="14"
+                            Width="220"
+                            Opacity="0.75">
+                                <Border.Shadow>
+                                    <ThemeShadow />
+                                </Border.Shadow>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{x:Bind DateHeureFormatee}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{x:Bind PlacesDisponiblesAffiche}" 
+                                       Opacity="0.7" 
+                                       FontSize="13"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
             </StackPanel>
-
-            <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="Séances" FontSize="18" FontWeight="SemiBold"/>
-                <TextBlock x:Name="txtNbSeances" FontSize="16" Foreground="Gray"/>
-            </StackPanel>
-            <TextBlock Text="Disponibles" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,5"/>
-            <GridView x:Name="gvSeancesDisponibles" IsItemClickEnabled="True" ItemClick="gvSeancesDisponibles_ItemClick">
-                <GridView.ItemTemplate>
-                    <DataTemplate x:DataType="local:Seance">
-                        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5,0,5,5" Width="200">
-                            <StackPanel>
-                                <TextBlock x:Name="txtDate" Text="{x:Bind DateHeureFormatee}" FontWeight="Bold"/>
-                                <TextBlock x:Name="txtPlaces" Text="{x:Bind PlacesDisponiblesAffiche}"/>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </GridView.ItemTemplate>
-            </GridView>
-
-            <TextBlock Text="Pleines" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,5"/>
-            <GridView x:Name="gvSeancesPleines" IsItemClickEnabled="True" ItemClick="gvSeancesPleines_ItemClick">
-                <GridView.ItemTemplate>
-                    <DataTemplate x:DataType="local:Seance">
-                        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10" Margin="5,0,5,5" Width="200">
-                            <StackPanel>
-                                <TextBlock x:Name="txtDate" Text="{x:Bind DateHeureFormatee}" FontWeight="Bold"/>
-                                <TextBlock x:Name="txtPlaces" Text="{x:Bind PlacesDisponiblesAffiche}"/>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </GridView.ItemTemplate>
-            </GridView>
-        </StackPanel>
+        </ScrollViewer>
     </ScrollViewer>
 </Page>

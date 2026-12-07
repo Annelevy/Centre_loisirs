@@ -46,7 +46,14 @@ namespace Centre_loisirs.Pages.Activites
             }
             catch (MySqlException ex)
             {
-                //message d'erreur eventuel
+                ContentDialog dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Erreur",
+                    Content = ex.Message,
+                    CloseButtonText = "OK"
+                };
+                await dialog.ShowAsync();
             }
             finally
             {

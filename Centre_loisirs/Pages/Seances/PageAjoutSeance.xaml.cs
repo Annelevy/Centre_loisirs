@@ -17,6 +17,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Centre_loisirs.Classes;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -28,10 +29,23 @@ namespace Centre_loisirs.Pages.Seances
     /// </summary>
     public sealed partial class PageAjoutSeance : Page
     {
+        private Activite activiteCourante;
+
         public PageAjoutSeance()
         {
             InitializeComponent();
             chargerActivites();
+        }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+
+            if (e.Parameter is Activite activite)
+            {
+                activiteCourante = activite;
+                afficherActiviteCourante();
+            }
         }
 
         private async Task chargerActivites()
@@ -41,6 +55,13 @@ namespace Centre_loisirs.Pages.Seances
             cbxActivite.ItemsSource = activites;
             cbxActivite.DisplayMemberPath = "NomCombobox";
             cbxActivite.SelectedValuePath = "IdActivite";
+        }
+
+        private void afficherActiviteCourante()
+        {
+            if (activiteCourante == null) return;
+
+            cbxActivite.SelectedValue = activiteCourante.IdActivite;
         }
 
         private async void btnCreerSeance_Click(object sender, RoutedEventArgs e)
@@ -56,7 +77,7 @@ namespace Centre_loisirs.Pages.Seances
                 infoBarSucces.IsOpen = true;
                 await Task.Delay(2000);
                 infoBarSucces.IsOpen = false;
-                Frame.Navigate(typeof(PageActivites));
+                Frame.GoBack();
             }
         }
 
@@ -74,13 +95,6 @@ namespace Centre_loisirs.Pages.Seances
 
             resetDescription();
 
-            if (cbxActivite.SelectedItem == null)
-            {
-                cbxActivite.Description = "L'activité est requise";
-                bordures(cbxActivite, true);
-                valide = false;
-            }
-
             if (string.IsNullOrWhiteSpace(tbxDateHeure.Text))
             {
                 tbxDateHeure.Description = "La date et l'heure sont requis";
@@ -89,7 +103,7 @@ namespace Centre_loisirs.Pages.Seances
             }
             else if (!dateHeureValide)
             {
-                tbxDateHeure.Description = "Veuillez entrer une date valide. Format attendu : 2026-03-15 10:00:00";
+                tbxDateHeure.Description = "Veuillez entrer une date et une heure valides. Format attendu : 2026-03-15 10:00:00";
                 bordures(tbxDateHeure, true);
                 valide = false;
             }
@@ -121,11 +135,9 @@ namespace Centre_loisirs.Pages.Seances
 
         private void resetDescription()
         {
-            cbxActivite.Description = "";
             tbxDateHeure.Description = "";
             nbrPlacesMax.Description = "";
 
-            bordures(cbxActivite, false);
             bordures(tbxDateHeure, false);
             bordures(nbrPlacesMax, false);
         }
