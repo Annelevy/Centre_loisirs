@@ -14,10 +14,22 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Pages\Activites\PageActivites.xaml" />
+    <None Remove="Pages\Activites\PageAjoutActivite.xaml" />
+    <None Remove="Pages\Activites\PageDetailsActivite.xaml" />
+    <None Remove="Pages\Activites\PageModifierActivite.xaml" />
     <None Remove="Pages\Adherents\PageAdherents.xaml" />
     <None Remove="Pages\Adherents\PageAjoutAdherent.xaml" />
     <None Remove="Pages\Adherents\PageDetailsAdherent.xaml" />
     <None Remove="Pages\Adherents\PageModificationAdherent.xaml" />
+    <None Remove="Pages\Categories\PageAjoutCategorie.xaml" />
+    <None Remove="Pages\Categories\PageCategories.xaml" />
+    <None Remove="Pages\PageAccueil.xaml" />
+    <None Remove="Pages\PageStatistiques.xaml" />
+    <None Remove="Pages\Seances\PageAjoutSeance.xaml" />
+    <None Remove="Pages\Seances\PageChoixSeance.xaml" />
+    <None Remove="Pages\Seances\PageDetailsSeance.xaml" />
+    <None Remove="Pages\Seances\PageModifierSeance.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -48,6 +60,31 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Pages\PageAccueil.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\PageStatistiques.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Seances\PageAjoutSeance.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Seances\PageModifierSeance.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Seances\PageDetailsSeance.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
     <Page Update="Pages\Adherents\PageAdherents.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -64,6 +101,41 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\Adherents\PageAjoutAdherent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Seances\PageChoixSeance.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Categories\PageAjoutCategorie.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Categories\PageCategories.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Activites\PageAjoutActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Activites\PageModifierActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Activites\PageDetailsActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Activites\PageActivites.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

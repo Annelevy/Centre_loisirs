@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Centre_loisirs.Pages.Activites.PageAjoutActivite"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Centre_loisirs.Pages.Activites"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="15">
+            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
+                Message="Activité ajoutée avec succès." Margin="0,0,0,10"/>
+            <TextBlock x:Name="txtTitre" Text="Ajouter une activité" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
+
+            <StackPanel Spacing="15">
+                <TextBox x:Name="tbxNom" Header="Nom de l'activité"/>
+                <TextBlock x:Name="txtErreurNom" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+
+                <ComboBox x:Name="cbxCategorie" Header="Catégorie" HorizontalAlignment="Stretch">
+                    <!-- Rempli dynamiquement depuis la base de données -->
+                </ComboBox>
+                <TextBlock x:Name="txtErreurCategorie" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+
+                <NumberBox x:Name="nbrCoutOrganisation" Header="Coût d'organisation par client" Minimum="1"/>
+                <TextBlock x:Name="txtErreurCout" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+
+                <NumberBox x:Name="nbrPrixVente" Header="Prix de vente par client" Minimum="1"/>
+                <TextBlock x:Name="txtErreurPrix" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+
+                <TextBox x:Name="tbxImageUrl" Header="URL de l'image"/>
+                <TextBlock x:Name="txtErreurImageUrl" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
+
+                <Button x:Name="btnCreerActivite" Content="Créer" Click="btnCreerActivite_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
