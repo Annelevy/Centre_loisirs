@@ -73,8 +73,8 @@ namespace Centre_loisirs.Pages.Adherents
             Adherent adherent = button.DataContext as Adherent; 
             if (adherent != null)
             {
-                // À activer quand PageDetailsAdherent existera :
-                // this.Frame.Navigate(typeof(PageDetailsAdherent), adherent);
+               
+                this.Frame.Navigate(typeof(PageDetailsAdherent), adherent);
             }
         }
 
