@@ -5,6 +5,7 @@ using Centre_loisirs.Pages.Adherents;
 using Centre_loisirs.Pages.Categories;
 using Centre_loisirs.Singletons;
 using Centre_loisirs.Utilitaires;
+using Centre_loisirs.Pages.NewFolder;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -38,6 +39,7 @@ namespace Centre_loisirs
             GestionFenetre.FenetrePrincipale = this;
             mettreAJourMenu();
             afficherAccueil();
+            navView.SelectedItem = iAccueil;
 
         }
 
@@ -101,25 +103,19 @@ namespace Centre_loisirs
         {
             switch (tag)
             {
+                case "administrateurs":
+                    if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageAjoutAdministrateur))
+                        mainFrame.Navigate(typeof(PageAjoutAdministrateur));
+                    break;
+
                 case "adherents":
                     if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageAdherents))
                         mainFrame.Navigate(typeof(PageAdherents));
                     break;
 
-                // À activer quand les pages existeront (ajoute le using de leur namespace en haut) :
-                // case "administrateurs":
-                //     if (mainFrame.CurrentSourcePageType != typeof(PageAjoutAdministrateur))
-                //         mainFrame.Navigate(typeof(PageAjoutAdministrateur));
-                //     break;
-
                 case "gestionActivites":
                     if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageActivites))
                         mainFrame.Navigate(typeof(PageActivites));
-                    break;
-
-                case "categories":
-                    if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageCategories))
-                        mainFrame.Navigate(typeof(PageCategories));
                     break;
 
                 case "statistiques":
@@ -127,16 +123,19 @@ namespace Centre_loisirs
                         mainFrame.Navigate(typeof(PageStatistiques));
                     break;
 
+                // case "categories": à activer quand sa page des catégories existera
+
                 default:
                     break;
             }
         }
 
-        
+
         private void afficherAccueil()
         {
-            mainFrame.BackStack.Clear(); 
             mainFrame.Navigate(typeof(PageAccueil));
+            mainFrame.BackStack.Clear();      
+            navView.IsBackEnabled = false;
         }
 
         private void navView_BackRequested(NavigationView sender, NavigationViewBackRequestedEventArgs args)

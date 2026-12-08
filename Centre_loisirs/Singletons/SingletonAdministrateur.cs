@@ -40,5 +40,20 @@ namespace Centre_loisirs.Singletons
             var res = await commande.ExecuteScalarAsync();
             return res is not null && Convert.ToInt32(res) > 0;
         }
+
+
+        public async Task ajouterAdministrateur(string nomUtilisateur, string motDePasse)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "insert into administrateurs (nom_utilisateur, mot_de_passe) " +
+                                   "values (@nomUtilisateur, @motDePasse)";
+            commande.Parameters.AddWithValue("@nomUtilisateur", nomUtilisateur);
+            commande.Parameters.AddWithValue("@motDePasse", motDePasse);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+        }
     }
 }
