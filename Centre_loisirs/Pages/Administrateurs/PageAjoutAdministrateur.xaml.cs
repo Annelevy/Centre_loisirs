@@ -19,7 +19,7 @@ using Windows.Foundation.Collections;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-namespace Centre_loisirs.Pages.NewFolder
+namespace Centre_loisirs.Pages.Administrateurs
 {
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
@@ -27,11 +27,13 @@ namespace Centre_loisirs.Pages.NewFolder
     public sealed partial class PageAjoutAdministrateur : Page
     {
         string expressionNomUtilisateur = @"^[A-Za-z0-9._\-]{3,50}$";
+
         public PageAjoutAdministrateur()
         {
             InitializeComponent();
         }
 
+        
         private void cacherErreurs()
         {
             tblErreurNomUtilisateur.Visibility = Visibility.Collapsed;
@@ -46,7 +48,7 @@ namespace Centre_loisirs.Pages.NewFolder
             cacherErreurs();
             bool valide = true;
 
-           
+            
             string nomUtilisateur = tbxNomUtilisateur.Text.Trim();
             if (string.IsNullOrWhiteSpace(nomUtilisateur))
             {
@@ -61,7 +63,7 @@ namespace Centre_loisirs.Pages.NewFolder
                 valide = false;
             }
 
-            
+           
             string motDePasse = pwdMotDePasse.Password;
             if (string.IsNullOrWhiteSpace(motDePasse))
             {

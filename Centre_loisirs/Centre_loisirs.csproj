@@ -22,9 +22,11 @@
     <None Remove="Pages\Adherents\PageAjoutAdherent.xaml" />
     <None Remove="Pages\Adherents\PageDetailsAdherent.xaml" />
     <None Remove="Pages\Adherents\PageModificationAdherent.xaml" />
+    <None Remove="Pages\Administrateurs\PageAjoutAdministrateur.xaml" />
     <None Remove="Pages\Categories\PageAjoutCategorie.xaml" />
     <None Remove="Pages\Categories\PageCategories.xaml" />
-    <None Remove="Pages\NewFolder\PageAjoutAdministrateur.xaml" />
+    <None Remove="Pages\Inscriptions\PageInscriptionActivite.xaml" />
+    <None Remove="Pages\NewFolder\PageInscriptionSeance.xaml" />
     <None Remove="Pages\PageAccueil.xaml" />
     <None Remove="Pages\PageStatistiques.xaml" />
     <None Remove="Pages\Seances\PageAjoutSeance.xaml" />
@@ -142,6 +144,21 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\NewFolder\PageAjoutAdministrateur.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\NewFolder\PageInscriptionSeance.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Inscriptions\PageInscriptionActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administrateurs\PageAjoutAdministrateur.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

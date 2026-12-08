@@ -74,7 +74,7 @@ namespace Centre_loisirs.Pages.Activites
             listeSeancesDisponibles.Clear();
             listeSeancesPleines.Clear();
 
-            //récupérer les séances de cette activité
+           
             var disponibles = await SingletonSeance.getInstance().getSeancesDisponibles(activiteCourante.IdActivite);
             var pleines = await SingletonSeance.getInstance().getSeancesPleines(activiteCourante.IdActivite);
 
@@ -123,7 +123,7 @@ namespace Centre_loisirs.Pages.Activites
             if (resultat == ContentDialogResult.Primary)
             {
                 await SingletonActivite.getInstance().supprimerActivite(activiteCourante.IdActivite);
-                //ptit message de succès
+               
                 infoBarSucces.Message = $"{activiteCourante.Nom} supprimée avec succès.";
                 infoBarSucces.IsOpen = true;
                 await Task.Delay(2000);
@@ -132,7 +132,7 @@ namespace Centre_loisirs.Pages.Activites
             }
         }
 
-        //Vsibilité des contrôles
+      
         private void afficherControlesAdmin()
         {
             if (SessionUtilisateur.EstAdministrateur)

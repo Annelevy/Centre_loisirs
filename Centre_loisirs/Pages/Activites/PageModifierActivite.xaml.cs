@@ -85,7 +85,7 @@ namespace Centre_loisirs.Pages.Activites
                     (decimal)nbrPrixVente.Value,
                     tbxImageUrl.Text
                 );
-                //ptit message de succès
+                
                 infoBarSucces.Message = $"{activiteCourante.Nom} modifié avec succès.";
                 infoBarSucces.IsOpen = true;
                 await Task.Delay(2000);
@@ -94,14 +94,14 @@ namespace Centre_loisirs.Pages.Activites
             }
         }
 
-        //Validation
+        
         private bool validation()
         {
             bool valide = true;
 
             resetDescription();
 
-            // Vide
+           
             if (string.IsNullOrWhiteSpace(tbxNom.Text))
             {
                 tbxNom.Description = "Le nom est requis";

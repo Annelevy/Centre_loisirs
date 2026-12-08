@@ -5,7 +5,7 @@ using Centre_loisirs.Pages.Adherents;
 using Centre_loisirs.Pages.Categories;
 using Centre_loisirs.Singletons;
 using Centre_loisirs.Utilitaires;
-using Centre_loisirs.Pages.NewFolder;
+using Centre_loisirs.Pages.Administrateurs;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
