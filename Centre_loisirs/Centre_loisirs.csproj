@@ -30,7 +30,6 @@
     <None Remove="Pages\PageAccueil.xaml" />
     <None Remove="Pages\PageStatistiques.xaml" />
     <None Remove="Pages\Seances\PageAjoutSeance.xaml" />
-    <None Remove="Pages\Seances\PageChoixSeance.xaml" />
     <None Remove="Pages\Seances\PageDetailsSeance.xaml" />
     <None Remove="Pages\Seances\PageModifierSeance.xaml" />
   </ItemGroup>
@@ -104,11 +103,6 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\Adherents\PageAjoutAdherent.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Pages\Seances\PageChoixSeance.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

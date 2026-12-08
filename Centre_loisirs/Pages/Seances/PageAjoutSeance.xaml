@@ -9,23 +9,77 @@
     mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel Padding="15">
-            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
-                Message="Séance ajoutée avec succès." Margin="0,0,0,10"/>
-            <TextBlock x:Name="txtTitre" Text="Ajouter une séance" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
+        <StackPanel Padding="24" Spacing="20">
+            <InfoBar x:Name="infoBarSucces" 
+                 IsOpen="False" 
+                 Severity="Success" 
+                 Title="Succès" 
+                 Message="Séance ajoutée avec succès."/>
 
-            <StackPanel Spacing="15">
-                <ComboBox x:Name="cbxActivite" Header="Activité" HorizontalAlignment="Stretch" IsEnabled="False"/>
-                <TextBlock x:Name="txtErreurActivite" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <TextBox x:Name="tbxDateHeure" Header="Date et heure"/>
-                <TextBlock x:Name="txtErreurDateHeure" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <NumberBox x:Name="nbrPlacesMax" Header="Nombre de places maximum" Minimum="1" SpinButtonPlacementMode="Inline"/>
-                <TextBlock x:Name="txtErreurPlaces" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <Button x:Name="btnCreerSeance" Content="Créer" Click="btnCreerSeance_Click"/>
+            <!-- Header -->
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="txtTitre" 
+                       Text="Ajouter une séance" 
+                       FontSize="28" 
+                       FontWeight="SemiBold"/>
+                <TextBlock Text="Planifiez une nouvelle séance" 
+                       Opacity="0.7" 
+                       FontSize="14"/>
             </StackPanel>
+
+            <!-- Formulaire -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24">
+                <Border.Shadow>
+                    <ThemeShadow />
+                </Border.Shadow>
+
+                <StackPanel Spacing="16">
+                    <ComboBox x:Name="cbxActivite" 
+                          Header="Activité" 
+                          HorizontalAlignment="Stretch" 
+                          IsEnabled="False"
+                          PlaceholderText="Activité sélectionnée"/>
+
+                    <TextBlock x:Name="txtErreurActivite" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <TextBox x:Name="tbxDateHeure" 
+                         Header="Date et heure"
+                         PlaceholderText="AAAA-MM-JJ HH:MM:SS"/>
+
+                    <TextBlock x:Name="txtErreurDateHeure" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <NumberBox x:Name="nbrPlacesMax" 
+                           Header="Nombre de places maximum" 
+                           Minimum="1" 
+                           SpinButtonPlacementMode="Inline"/>
+
+                    <TextBlock x:Name="txtErreurPlaces" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <Button x:Name="btnCreerSeance" 
+                        Content="Créer" 
+                        Click="btnCreerSeance_Click"
+                        Style="{StaticResource AccentButtonStyle}"
+                        HorizontalAlignment="Left"
+                        Padding="20,8"
+                        Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </Page>

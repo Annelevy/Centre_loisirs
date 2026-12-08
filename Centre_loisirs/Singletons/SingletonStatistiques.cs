@@ -40,7 +40,7 @@ namespace Centre_loisirs.Singletons
                 string nom = r.GetString("nom_complet");
                 string numero = r.GetString("numero_identification");
                 int nb = r.GetInt32("nb_seances");
-                return $"{nom} ({numero}) — {nb} séances";
+                return $"{nom} - {nb} séances";
             }
             return "Aucune donnée";
         }
@@ -92,7 +92,7 @@ namespace Centre_loisirs.Singletons
             {
                 string activite = r.GetString("activite");
                 decimal moyenne = r.GetDecimal("moyenne");
-                liste.Add($"{activite} : {moyenne:0.00}/5");
+                liste.Add($"{activite} : {moyenne:0.0}/5");
             }
             return liste;
         }
@@ -132,7 +132,7 @@ namespace Centre_loisirs.Singletons
                 int mois = r.GetInt32("mois");
                 decimal moyenne = r.GetDecimal("moyenne_participants");
                 string moisAffiche = nomMois[mois];
-                liste.Add($"{moisAffiche} : {moyenne:0.00} participant(s)");
+                liste.Add($"{moisAffiche} : {moyenne:0.0} participant(s)");
             }
             return liste;
         }

@@ -9,44 +9,113 @@
     mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel Padding="15" Spacing="25">
-            <TextBlock x:Name="txtTitre" Text="Statistiques" FontSize="25" FontWeight="Bold"/>
+        <StackPanel Padding="24" Spacing="28">
+            <!-- Header -->
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="txtTitre" 
+                       Text="Statistiques" 
+                       FontSize="28" 
+                       FontWeight="SemiBold"/>
+                <TextBlock Text="Aperçu des données" 
+                       Opacity="0.7" 
+                       FontSize="14"/>
+            </StackPanel>
 
             <!-- 1. Participant avec le plus de séances -->
-            <StackPanel Spacing="5">
-                <TextBlock Text="Nombre de séances le plus élevé" FontWeight="SemiBold" FontSize="16"/>
-                <TextBlock x:Name="txtSeancesMax" TextWrapping="Wrap"/>
-            </StackPanel>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Nombre de séances le plus élevé" 
+                           FontWeight="SemiBold" 
+                           FontSize="16"/>
+                    <TextBlock x:Name="txtSeancesMax" 
+                           TextWrapping="Wrap" 
+                           FontSize="15"/>
+                </StackPanel>
+            </Border>
 
             <!-- 2. Prix moyen par participant -->
-            <StackPanel Spacing="5">
-                <TextBlock Text="Prix moyen par activité pour chaque participant" FontWeight="SemiBold" FontSize="16"/>
-                <ListView x:Name="lvPrixMoyen"/>
-            </StackPanel>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Prix moyen par activité pour chaque participant" 
+                           FontWeight="SemiBold" 
+                           FontSize="16"/>
+                    <ListView x:Name="lvPrixMoyen" 
+                          SelectionMode="None"
+                          MaxHeight="400"/>
+                </StackPanel>
+            </Border>
 
             <!-- 3. Notes d'appréciation -->
-            <StackPanel Spacing="5">
-                <TextBlock Text="Notes d'appréciation pour chaque activité" FontWeight="SemiBold" FontSize="16"/>
-                <ListView x:Name="lvNotesActivites"/>
-            </StackPanel>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Notes d'appréciation pour chaque activité" 
+                           FontWeight="SemiBold" 
+                           FontSize="16"/>
+                    <ListView x:Name="lvNotesActivites" 
+                          SelectionMode="None"
+                          MaxHeight="400"/>
+                </StackPanel>
+            </Border>
 
             <!-- 4. Moyenne des notes -->
-            <StackPanel Spacing="5">
-                <TextBlock Text="Moyenne des notes d'appréciation pour toutes les activités" FontWeight="SemiBold" FontSize="16"/>
-                <ListView x:Name="lvMoyenneNotes"/>
-            </StackPanel>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Moyenne des notes d'appréciation pour toutes les activités" 
+                           FontWeight="SemiBold" 
+                           FontSize="16"/>
+                    <ListView x:Name="lvMoyenneNotes" 
+                          SelectionMode="None"
+                          MaxHeight="400"/>
+                </StackPanel>
+            </Border>
 
             <!-- 5. Nombre de participants par activité -->
-            <StackPanel Spacing="5">
-                <TextBlock Text="Nombre de participants pour chaque activité" FontWeight="SemiBold" FontSize="16"/>
-                <ListView x:Name="lvParticipantsActivites"/>
-            </StackPanel>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Nombre de participants pour chaque activité" 
+                           FontWeight="SemiBold" 
+                           FontSize="16"/>
+                    <ListView x:Name="lvParticipantsActivites" 
+                          SelectionMode="None"
+                          MaxHeight="400"/>
+                </StackPanel>
+            </Border>
 
             <!-- 6. Participants moyen par mois -->
-            <StackPanel Spacing="5">
-                <TextBlock Text="Nombre de participants moyen pour chaque mois" FontWeight="SemiBold" FontSize="16"/>
-                <ListView x:Name="lvParticipantsMois"/>
-            </StackPanel>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Nombre de participants moyen pour chaque mois" 
+                           FontWeight="SemiBold" 
+                           FontSize="16"/>
+                    <ListView x:Name="lvParticipantsMois" 
+                          SelectionMode="None"
+                          MaxHeight="400"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </Page>

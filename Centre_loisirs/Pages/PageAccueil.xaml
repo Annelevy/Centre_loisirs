@@ -90,12 +90,13 @@
                                                    Foreground="{ThemeResource SystemFillColorAttentionBrush}"/>
                                         </Border>
 
-                                        <TextBlock Text="{x:Bind NoteMoyenneAffiche}" 
-                                               FontSize="13"
-                                               FontWeight="SemiBold"
-                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                               HorizontalAlignment="Right"
-                                               VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                            <FontIcon Glyph="&#xE734;" FontSize="16" Foreground="#F7B500" />
+                                            <TextBlock Text="{x:Bind NoteMoyenneAffiche}" 
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                        </StackPanel>
                                     </Grid>
                                 </StackPanel>
                             </Grid>

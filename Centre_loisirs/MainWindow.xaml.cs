@@ -21,6 +21,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
+using Windows.Devices.Enumeration;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -199,6 +200,16 @@ namespace Centre_loisirs
        
         private async Task connecterAdministrateur()
         {
+            var prRing = new ProgressRing
+            {
+                Width = 40,
+                Height = 40,
+                IsActive = false,
+                Visibility = Visibility.Collapsed,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 10, 0, 0)
+            };
+
             if (SessionUtilisateur.EstConnecte)
             {
                 await afficherMessage("Connexion impossible",
@@ -217,6 +228,7 @@ namespace Centre_loisirs
             pwdMotDePasse.Password = "1234";
 
             StackPanel contenu = new StackPanel { Spacing = 6, Width = 320 };
+            contenu.Children.Add(prRing);
             contenu.Children.Add(tbxNomUtilisateur);
             contenu.Children.Add(tblErreurNom);
             contenu.Children.Add(pwdMotDePasse);
@@ -238,6 +250,9 @@ namespace Centre_loisirs
            
             dialog.PrimaryButtonClick += async (s, args) =>
             {
+                prRing.Visibility = Visibility.Visible;
+                prRing.IsActive = true;
+
                 var deferral = args.GetDeferral();
 
                 tblErreurNom.Visibility = Visibility.Collapsed;
@@ -284,6 +299,11 @@ namespace Centre_loisirs
                         tblErreurConnexion.Visibility = Visibility.Visible;
                         valide = false;
                     }
+                    finally
+                    {
+                        prRing.Visibility = Visibility.Collapsed;
+                        prRing.IsActive = false;
+                    }
                 }
 
                 args.Cancel = !valide;
@@ -302,6 +322,16 @@ namespace Centre_loisirs
         
         private async Task connecterAdherent()
         {
+            var prRing = new ProgressRing
+            {
+                Width = 40,
+                Height = 40,
+                IsActive = false,
+                Visibility = Visibility.Collapsed,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 10, 0, 0)
+            };
+
             if (SessionUtilisateur.EstConnecte)
             {
                 await afficherMessage("Connexion impossible",
@@ -320,6 +350,7 @@ namespace Centre_loisirs
             TextBlock tblErreurConnexion = creerTexteErreur();
 
             StackPanel contenu = new StackPanel { Spacing = 6, Width = 320 };
+            contenu.Children.Add(prRing);
             contenu.Children.Add(tbxNumero);
             contenu.Children.Add(tblErreurNumero);
             contenu.Children.Add(tblErreurConnexion);
@@ -338,6 +369,9 @@ namespace Centre_loisirs
 
             dialog.PrimaryButtonClick += async (s, args) =>
             {
+                prRing.Visibility = Visibility.Visible;
+                prRing.IsActive = true;
+
                 var deferral = args.GetDeferral();
 
                 tblErreurNumero.Visibility = Visibility.Collapsed;
@@ -375,6 +409,11 @@ namespace Centre_loisirs
                         tblErreurConnexion.Text = "Erreur de base de données : " + ex.Message;
                         tblErreurConnexion.Visibility = Visibility.Visible;
                         valide = false;
+                    }
+                    finally
+                    {
+                        prRing.Visibility = Visibility.Collapsed;
+                        prRing.IsActive = false;
                     }
                 }
 

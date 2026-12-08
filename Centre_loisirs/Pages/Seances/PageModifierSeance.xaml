@@ -9,26 +9,77 @@
     mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel Padding="15">
-            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
-                Message="Séance modifiée avec succès." Margin="0,0,0,10"/>
-            <TextBlock x:Name="txtTitre" Text="Modifier une séance" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
+        <StackPanel Padding="24" Spacing="20">
+            <InfoBar x:Name="infoBarSucces" 
+                 IsOpen="False" 
+                 Severity="Success" 
+                 Title="Succès" 
+                 Message="Séance modifiée avec succès."/>
 
-            <StackPanel Spacing="15">
-                <!-- On permet pas la modification de l'activité, car ca peut créer une incohérence si qqun est déjà inscrit -->
-                <ComboBox x:Name="cbxActivite" Header="Activité" HorizontalAlignment="Stretch" IsEnabled="False"/>
-
-                <TextBox x:Name="tbxDateHeure" Header="Date et heure"/>
-                <TextBlock x:Name="txtErreurDateHeure" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <!-- Géré par les triggers -->
-                <NumberBox x:Name="nbrPlacesDisponibles" Header="Nombre de places disponibles" Minimum="1" IsEnabled="False"/>
-
-                <NumberBox x:Name="nbrPlacesMax" Header="Nombre de places maximum" Minimum="1" SpinButtonPlacementMode="Inline"/>
-                <TextBlock x:Name="txtErreurPlaces" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <Button x:Name="btnModifierSeance" Content="Enregistrer" Click="btnModifierSeance_Click" HorizontalAlignment="Right"/>
+            <!-- Header -->
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="txtTitre" 
+                       Text="Modifier une séance" 
+                       FontSize="28" 
+                       FontWeight="SemiBold"/>
+                <TextBlock Text="Modifiez les informations de la séance" 
+                       Opacity="0.7" 
+                       FontSize="14"/>
             </StackPanel>
+
+            <!-- Formulaire -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24">
+                <Border.Shadow>
+                    <ThemeShadow />
+                </Border.Shadow>
+
+                <StackPanel Spacing="16">
+                    <!-- On permet pas la modification de l'activité, car ca peut créer une incohérence si qqun est déjà inscrit -->
+                    <ComboBox x:Name="cbxActivite" 
+                          Header="Activité" 
+                          HorizontalAlignment="Stretch" 
+                          IsEnabled="False"/>
+
+                    <TextBox x:Name="tbxDateHeure" 
+                         Header="Date et heure"
+                         PlaceholderText="AAAA-MM-JJ HH:MM:SS"/>
+
+                    <TextBlock x:Name="txtErreurDateHeure" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <!-- Géré par les triggers -->
+                    <NumberBox x:Name="nbrPlacesDisponibles" 
+                           Header="Nombre de places disponibles"
+                           IsEnabled="False"
+                           SpinButtonPlacementMode="Inline"/>
+
+                    <NumberBox x:Name="nbrPlacesMax" 
+                           Header="Nombre de places maximum" 
+                           Minimum="1" 
+                           SpinButtonPlacementMode="Inline"/>
+
+                    <TextBlock x:Name="txtErreurPlaces" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <Button x:Name="btnModifierSeance" 
+                        Content="Enregistrer" 
+                        Click="btnModifierSeance_Click"
+                        Style="{StaticResource AccentButtonStyle}"
+                        HorizontalAlignment="Left"
+                        Padding="20,8"
+                        Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </Page>

@@ -18,7 +18,7 @@ namespace Centre_loisirs.Classes
         public string ImageUrl { get; set; }
         public decimal NoteMoyenne { get; set; }
 
-        public string NoteMoyenneAffiche => NoteMoyenne > 0 ? $"{NoteMoyenne:0.00}/5" : "Aucune note";
+        public string NoteMoyenneAffiche => NoteMoyenne > 0 ? $"{NoteMoyenne:0.0}/5" : "Aucune note";
         public string NomCombobox => $"{Categorie} - {Nom}";
         public ObservableCollection<Seance> Seances { get; set; } = new ObservableCollection<Seance>();
     }

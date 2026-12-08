@@ -103,7 +103,7 @@ namespace Centre_loisirs.Pages.Seances
             }
             else if (!dateHeureValide)
             {
-                tbxDateHeure.Description = "Veuillez entrer une date et une heure valides. Format attendu : 2026-03-15 10:00:00";
+                tbxDateHeure.Description = "Veuillez entrer une date et une heure valides. Format attendu : AAAA-MM-JJ HH:MM:SS";
                 bordures(tbxDateHeure, true);
                 valide = false;
             }

@@ -11,10 +11,10 @@
     <ScrollViewer>
         <StackPanel Padding="24" Spacing="20">
             <InfoBar x:Name="infoBarSucces" 
-         IsOpen="False" 
-         Severity="Success" 
-         Title="Succès" 
-         Message="Séance supprimée avec succès."/>
+                     IsOpen="False" 
+                     Severity="Success" 
+                     Title="Succès" 
+                     Message="Séance supprimée avec succès."/>
 
             <!-- Header -->
             <Grid>
@@ -25,33 +25,33 @@
 
                 <StackPanel Spacing="4" VerticalAlignment="Center">
                     <TextBlock x:Name="txtTitre" 
-                   Text="Détails de la séance" 
-                   FontSize="28" 
-                   FontWeight="SemiBold"/>
+                               Text="Détails de la séance" 
+                               FontSize="28" 
+                               FontWeight="SemiBold"/>
                     <TextBlock Text="Informations et participants" 
-                   Opacity="0.7" 
-                   FontSize="14"/>
+                               Opacity="0.7" 
+                               FontSize="14"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" 
-                Orientation="Horizontal" 
-                Spacing="12" 
-                VerticalAlignment="Center">
+                            Orientation="Horizontal" 
+                            Spacing="12" 
+                            VerticalAlignment="Center">
                     <!-- Admin -->
                     <Button x:Name="btnModifier" 
-                Click="btnModifier_Click" 
-                Visibility="Collapsed"
-                Padding="12,8">
+                            Click="btnModifier_Click" 
+                            Visibility="Collapsed"
+                            Padding="12,8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <SymbolIcon Symbol="Edit"/>
                             <TextBlock Text="Modifier"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="btnSupprimer" 
-                Click="btnSupprimer_Click" 
-                Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
-                Visibility="Collapsed"
-                Padding="12,8">
+                            Click="btnSupprimer_Click" 
+                            Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                            Visibility="Collapsed"
+                            Padding="12,8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <SymbolIcon Symbol="Delete"/>
                             <TextBlock Text="Supprimer"/>
@@ -60,32 +60,34 @@
 
                     <!-- Adhérent -->
                     <NumberBox x:Name="nbrNote" 
-                   Header="Note (1-5)" 
-                   Minimum="1" Maximum="5" 
-                   SpinButtonPlacementMode="Inline" 
-                   Visibility="Collapsed"
-                   Width="140"/>
+                               Header="Note (1-5)" 
+                               Minimum="1" Maximum="5" 
+                               SpinButtonPlacementMode="Inline" 
+                               Visibility="Collapsed"
+                               Width="140"/>
                     <Button x:Name="btnNoter" 
-                Content="Noter" 
-                Click="btnNoter_Click" 
-                Visibility="Collapsed"
-                Style="{StaticResource AccentButtonStyle}"
-                Padding="12,8"/>
+                            Content="Noter" 
+                            Click="btnNoter_Click" 
+                            Visibility="Collapsed"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Padding="12,8"
+                            VerticalAlignment="Bottom"/>
                     <Button x:Name="btnInscrire" 
-                Click="btnInscrire_Click" 
-                Visibility="Collapsed"
-                Style="{StaticResource AccentButtonStyle}"
-                Padding="12,8">
+                            Click="btnInscrire_Click" 
+                            Visibility="Collapsed"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Padding="12,8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xECC8;"/>
                             <TextBlock Text="S'inscrire"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="btnDesinscrire" 
-                Click="btnDesinscrire_Click" 
-                Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
-                Visibility="Collapsed"
-                Padding="12,8">
+                            Click="btnDesinscrire_Click" 
+                            Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                            Visibility="Collapsed"
+                            Padding="12,8"
+                            VerticalAlignment="Bottom">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xECC9;"/>
                             <TextBlock Text="Se désinscrire"/>
@@ -96,29 +98,29 @@
 
             <!-- Infos séance -->
             <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-        BorderThickness="1"
-        CornerRadius="12"
-        Padding="20">
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="20">
                 <Border.Shadow>
                     <ThemeShadow />
                 </Border.Shadow>
 
                 <StackPanel Spacing="8">
                     <TextBlock x:Name="txtActivite" 
-                   FontSize="20" 
-                   FontWeight="SemiBold"/>
+                               FontSize="20" 
+                               FontWeight="SemiBold"/>
                     <TextBlock x:Name="txtDateHeure" FontSize="16"/>
                     <TextBlock x:Name="txtPlacesDisponibles" 
-                   FontSize="15" 
-                   Opacity="0.8"/>
+                               FontSize="15" 
+                               Opacity="0.8"/>
                 </StackPanel>
             </Border>
 
             <!-- Participants -->
             <TextBlock Text="Adhérents participants" 
-           FontSize="20" 
-           FontWeight="SemiBold"/>
+                       FontSize="20" 
+                       FontWeight="SemiBold"/>
 
             <GridView x:Name="gvParticipants" SelectionMode="None">
                 <GridView.ItemContainerStyle>
@@ -129,19 +131,17 @@
                 <GridView.ItemTemplate>
                     <DataTemplate x:DataType="local:Adherent">
                         <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1"
-                    CornerRadius="10"
-                    Padding="14"
-                    MinWidth="220">
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="14"
+                                MinWidth="220">
                             <Border.Shadow>
                                 <ThemeShadow />
                             </Border.Shadow>
                             <StackPanel Spacing="4">
                                 <TextBlock Text="{x:Bind NomComplet}" FontWeight="SemiBold"/>
-                                <TextBlock Text="{x:Bind NumeroIdentification}" 
-                               Opacity="0.7" 
-                               FontSize="13"/>
+                                <TextBlock Text="{x:Bind NumeroIdentification}" Opacity="0.7" FontSize="13"/>
                             </StackPanel>
                         </Border>
                     </DataTemplate>

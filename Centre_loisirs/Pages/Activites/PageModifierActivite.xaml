@@ -9,31 +9,99 @@
     mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel Padding="15">
-            <InfoBar x:Name="infoBarSucces" IsOpen="False" Severity="Success" Title="Succès" 
-                Message="Activité modifiée avec succès." Margin="0,0,0,10"/>
-            <TextBlock x:Name="txtTitre" Text="Modifier une activité" FontSize="25" FontWeight="Bold" Margin="0,0,0,30"/>
+        <StackPanel Padding="24" Spacing="20">
+            <InfoBar x:Name="infoBarSucces" 
+                 IsOpen="False" 
+                 Severity="Success" 
+                 Title="Succès" 
+                 Message="Activité modifiée avec succès."/>
 
-            <StackPanel Spacing="15">
-                <TextBox x:Name="tbxNom" Header="Nom de l'activité"/>
-                <TextBlock x:Name="txtErreurNom" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <ComboBox x:Name="cbxCategorie" Header="Catégorie" HorizontalAlignment="Stretch">
-                    <!-- Rempli dynamiquement depuis la base de données -->
-                </ComboBox>
-                <TextBlock x:Name="txtErreurCategorie" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <NumberBox x:Name="nbrCoutOrganisation" Header="Coût d'organisation par client" Minimum="0"/>
-                <TextBlock x:Name="txtErreurCout" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <NumberBox x:Name="nbrPrixVente" Header="Prix de vente par client" Minimum="0"/>
-                <TextBlock x:Name="txtErreurPrix" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <TextBox x:Name="tbxImageUrl" Header="URL de l'image"/>
-                <TextBlock x:Name="txtErreurImageUrl" Foreground="Red" Visibility="Collapsed" FontSize="12"/>
-
-                <Button x:Name="btnModifierActivite" Content="Enregistrer" Click="btnModifierActivite_Click"/>
+            <!-- Header -->
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="txtTitre" 
+                       Text="Modifier une activité" 
+                       FontSize="28" 
+                       FontWeight="SemiBold"/>
+                <TextBlock Text="Modifiez les informations de l'activité" 
+                       Opacity="0.7" 
+                       FontSize="14"/>
             </StackPanel>
+
+            <!-- Formulaire -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="24">
+                <Border.Shadow>
+                    <ThemeShadow />
+                </Border.Shadow>
+
+                <StackPanel Spacing="16">
+                    <TextBox x:Name="tbxNom" 
+                         Header="Nom de l'activité"
+                         PlaceholderText="Ex : Cours de natation débutant"/>
+
+                    <TextBlock x:Name="txtErreurNom" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <ComboBox x:Name="cbxCategorie" 
+                          Header="Catégorie" 
+                          HorizontalAlignment="Stretch"
+                          PlaceholderText="Sélectionnez une catégorie">
+                        <!-- Rempli dynamiquement depuis la base de données -->
+                    </ComboBox>
+
+                    <TextBlock x:Name="txtErreurCategorie" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <NumberBox x:Name="nbrCoutOrganisation" 
+                           Header="Coût d'organisation par client" 
+                           Minimum="0"
+                           SpinButtonPlacementMode="Inline"/>
+
+                    <TextBlock x:Name="txtErreurCout" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <NumberBox x:Name="nbrPrixVente" 
+                           Header="Prix de vente par client" 
+                           Minimum="0"
+                           SpinButtonPlacementMode="Inline"/>
+
+                    <TextBlock x:Name="txtErreurPrix" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <TextBox x:Name="tbxImageUrl" 
+                         Header="URL de l'image"
+                         PlaceholderText="https://..."/>
+
+                    <TextBlock x:Name="txtErreurImageUrl" 
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" 
+                           Visibility="Collapsed" 
+                           FontSize="12"
+                           Margin="0,-8,0,0"/>
+
+                    <Button x:Name="btnModifierActivite" 
+                        Content="Enregistrer" 
+                        Click="btnModifierActivite_Click"
+                        Style="{StaticResource AccentButtonStyle}"
+                        HorizontalAlignment="Left"
+                        Padding="20,8"
+                        Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </Page>
