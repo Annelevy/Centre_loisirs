@@ -1,6 +1,8 @@
 using Centre_loisirs.Classes;
 using Centre_loisirs.Pages.Activites;
+using Centre_loisirs.Pages.Inscriptions;
 using Centre_loisirs.Singletons;
+using Centre_loisirs.Utilitaires;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -66,7 +68,10 @@ namespace Centre_loisirs.Pages
         {
             if (e.ClickedItem is Activite activite)
             {
-                Frame.Navigate(typeof(PageDetailsActivite), activite);
+                if (SessionUtilisateur.EstAdministrateur)
+                    Frame.Navigate(typeof(PageDetailsActivite), activite);
+                else
+                    Frame.Navigate(typeof(PageInscriptionActivite), activite);
             }
         }
     }

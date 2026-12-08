@@ -123,7 +123,10 @@ namespace Centre_loisirs
                         mainFrame.Navigate(typeof(PageStatistiques));
                     break;
 
-                // case "categories": à activer quand sa page des catégories existera
+                case "categories":
+                    if (mainFrame.Content == null || mainFrame.CurrentSourcePageType != typeof(PageCategories))
+                        mainFrame.Navigate(typeof(PageCategories));
+                    break;
 
                 default:
                     break;

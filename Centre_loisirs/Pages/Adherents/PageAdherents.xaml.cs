@@ -1,5 +1,6 @@
 using Centre_loisirs.Classes;
 using Centre_loisirs.Singletons;
+using Centre_loisirs.Utilitaires;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -14,6 +15,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -136,9 +138,56 @@ namespace Centre_loisirs.Pages.Adherents
             }
         }
 
-        // Export CSV : à faire plus tard
-        private void btnExporter_Click(object sender, RoutedEventArgs e)
+        private async void btnExporter_Click(object sender, RoutedEventArgs e)
         {
+            if (listeAdherents.Count == 0)
+            {
+                await afficherMessageExport("Exportation", "Il n'y a aucun adhérent à exporter.");
+                return;
+            }
+
+            var picker = new Windows.Storage.Pickers.FileSavePicker();
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
+            picker.SuggestedFileName = "adherents";
+            picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
+
+            Windows.Storage.StorageFile monFichier = await picker.PickSaveFileAsync();
+            if (monFichier != null) 
+            {
+                try
+                {
+                    List<string> lignes = new List<string>();
+                    lignes.Add("numero_identification;nom;prenom;adresse;date_naissance;age");
+
+                    foreach (Adherent a in listeAdherents)
+                    {
+                        string adresse = a.Adresse.Replace(";", ",");
+                        lignes.Add($"{a.NumeroIdentification};{a.Nom};{a.Prenom};{adresse};{a.DateNaissance.ToString("yyyy-MM-dd")};{a.Age}");
+                    }
+
+                    await Windows.Storage.FileIO.WriteLinesAsync(monFichier, lignes,
+                        Windows.Storage.Streams.UnicodeEncoding.Utf8);
+
+                    await afficherMessageExport("Exportation réussie", "La liste des adhérents a été exportée.");
+                }
+                catch (Exception)
+                {
+                    await afficherMessageExport("Erreur", "Impossible d'écrire le fichier. Vérifiez qu'il n'est pas ouvert dans un autre programme.");
+                }
+            }
+        }
+
+        private async Task afficherMessageExport(string titre, string message)
+        {
+            ContentDialog dialog = new ContentDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = titre,
+                Content = message,
+                CloseButtonText = "OK"
+            };
+            await dialog.ShowAsync();
         }
     }
 }
