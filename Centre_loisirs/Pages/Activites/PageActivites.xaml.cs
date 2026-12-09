@@ -81,20 +81,41 @@ namespace Centre_loisirs.Pages.Activites
 
             if (monFichier != null)
             {
-                var liste = SingletonActivite.getInstance().ListeActivites;
-
-                var lignes = new List<string>
+                try
                 {
-                    "IdActivite;Nom;Categorie;CoutOrganisation;PrixVente;ImageUrl"
-                };
+                    var liste = SingletonActivite.getInstance().ListeActivites;
 
-                foreach (var activite in liste)
-                {
-                    lignes.Add($"{activite.IdActivite};{activite.Nom};{activite.Categorie};{activite.CoutOrganisation};{activite.PrixVente};{activite.ImageUrl}");
+                    var lignes = new List<string>
+                    {
+                        "IdActivite;Nom;Categorie;CoutOrganisation;PrixVente;ImageUrl"
+                    };
+
+                    foreach (var activite in liste)
+                    {
+                        lignes.Add($"{activite.IdActivite};{activite.Nom};{activite.Categorie};{activite.CoutOrganisation};{activite.PrixVente};{activite.ImageUrl}");
+                    }
+
+                    await Windows.Storage.FileIO.WriteLinesAsync(monFichier, lignes, Windows.Storage.Streams.UnicodeEncoding.Utf8);
+
+                    await afficherMessage("Exportation réussie", "La liste des activités a été exportée.");
                 }
-
-                await Windows.Storage.FileIO.WriteLinesAsync(monFichier, lignes, Windows.Storage.Streams.UnicodeEncoding.Utf8);
+                catch (Exception)
+                {
+                    await afficherMessage("Erreur", "Impossible d'écrire le fichier. Vérifiez qu'il n'est pas ouvert dans un autre programme.");
+                }
             }
+        }
+
+        private async Task afficherMessage(string titre, string message)
+        {
+            ContentDialog dialog = new ContentDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = titre,
+                Content = message,
+                CloseButtonText = "OK"
+            };
+            await dialog.ShowAsync();
         }
 
         private void btnAjouterActivite_Click(object sender, RoutedEventArgs e)
